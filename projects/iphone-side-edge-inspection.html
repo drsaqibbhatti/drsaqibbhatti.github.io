@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AOI System for iPhone Side-Edge Inspection — Apple — Dr. Saqib Bhatti</title>
+  <meta name="description" content="Side-edge inspection and defect-preserving image denoising for narrow reflective iPhone surfaces." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+  <link rel="stylesheet" href="../style.css" />
+</head>
+<body>
+  <div class="bg"></div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="logo" href="../index.html">← Back<span>.</span></a>
+      <nav class="links">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#contact" class="btn">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <div class="section-head">
+        <h2>AOI System for iPhone Side-Edge Inspection — Apple</h2>
+        <p>Fine Scratches · Edge Anomalies · Low-Contrast Defects · Defect-Preserving Denoising</p>
+      </div>
+
+      <div class="card" style="padding:18px;">
+        <h3 style="margin-top:0;">Overview</h3>
+        <p class="muted">AI-assisted inspection R&amp;D for narrow and reflective iPhone side-edge regions. The work focuses on fine scratches, subtle edge abnormalities, and low-contrast surface features that can be difficult to distinguish from machining texture, illumination variation, and acquisition noise. Defect-preserving image denoising is evaluated as an inspection preprocessing step rather than simply a cosmetic image enhancement.</p>
+
+        <div class="tags" style="margin-top:14px">
+          <span style="display:inline-flex;align-items:center;gap:6px;"><span style="font-size:16px;">🔍</span> Anomaly Analysis</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;"><span style="font-size:16px;">📐</span> Edge Inspection</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;"><span style="font-size:16px;">🎯</span> Fine Defects</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;"><span style="font-size:16px;">✨</span> NLM Denoising</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;"><i class="devicon-python-plain colored" style="font-size:16px;"></i> Python</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;"><i class="devicon-opencv-plain colored" style="font-size:16px;"></i> OpenCV</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;"><i class="devicon-numpy-plain colored" style="font-size:16px;"></i> NumPy</span>
+        </div>
+        <div style="margin-top:16px;">
+          <a href="https://github.com/drsaqibbhatti/iPhone-Side-Edge-AOI-Inspection-with-Defect-Preserving-Denoising" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;padding:10px 16px;background:#2E2D2D;border-radius:8px;transition:background .2s;font-weight:600;">
+            <i class="devicon-github-original" style="font-size:22px;"></i>
+            <span>View GitHub Code</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="grid two" style="margin-top:14px;">
+        <div class="card" style="padding:18px;">
+          <h3 style="margin-top:0;">Problem</h3>
+          <ul class="bullets">
+            <li>Narrow, high-aspect-ratio inspection strips contain subtle defects and legitimate edge structures.</li>
+            <li>Reflective surfaces, machining texture, and illumination variation can resemble true defects.</li>
+            <li>Image noise makes faint scratches and small abnormalities difficult to distinguish.</li>
+            <li>Aggressive smoothing may erase real defect signals or distort useful edge features.</li>
+          </ul>
+        </div>
+
+        <div class="card" style="padding:18px;">
+          <h3 style="margin-top:0;">Solution</h3>
+          <ul class="bullets">
+            <li>Analyze full-width grayscale inspection strips and localized regions at their native spatial resolution.</li>
+            <li>Investigate anomaly localization to identify candidate deviations from normal edge appearance.</li>
+            <li>Evaluate Non-Local Means (NLM) denoising to suppress noise while preserving meaningful edge structures and fine scratches.</li>
+            <li>Compare identical ROIs in original and processed images using consistent display intensity scales, followed by downstream inspection validation.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid two" style="margin-top:14px;">
+        <div class="card" style="padding:18px;">
+          <h3 style="margin-top:0;">My Role</h3>
+          <ul class="bullets">
+            <li>Review side-edge inspection images for subtle scratches, low-contrast abnormalities, and localized surface variations.</li>
+            <li>Investigate region-specific anomaly analysis and candidate defect localization.</li>
+            <li>Conduct reproducible NLM denoising experiments using full inspection frames and matched ROI comparisons.</li>
+            <li>Assess noise suppression versus scratch and edge-feature preservation, avoiding unnecessary smoothing of genuine structures.</li>
+            <li>Define validation considerations for integrating denoising into defect-detection and anomaly-inspection workflows.</li>
+          </ul>
+        </div>
+
+        <div class="card" style="padding:18px;">
+          <h3 style="margin-top:0;">Implementation</h3>
+          <p class="muted" style="display:flex;align-items:center;gap:8px;"><i class="devicon-python-plain colored" style="font-size:20px;"></i> <strong>Language:</strong> Python</p>
+          <p class="muted"><strong>Libraries:</strong></p>
+          <div style="display:flex;gap:12px;align-items:center;margin-top:8px;flex-wrap:wrap;">
+            <span style="display:flex;align-items:center;gap:6px;"><i class="devicon-opencv-plain colored" style="font-size:20px;"></i> OpenCV</span>
+            <span style="display:flex;align-items:center;gap:6px;"><i class="devicon-numpy-plain colored" style="font-size:20px;"></i> NumPy</span>
+          </div>
+          <p class="muted" style="margin-top:12px;"><strong>Image processing:</strong> Native-resolution grayscale analysis, ROI extraction, and matched-image comparison</p>
+          <p class="muted" style="margin-top:12px;"><strong>Denoising:</strong> Non-Local Means (OpenCV fastNlMeansDenoising)</p>
+          <p class="muted" style="margin-top:12px;"><strong>Inspection methods:</strong> Edge-region analysis, candidate anomaly localization, and defect-preservation review</p>
+          <p class="muted" style="margin-top:12px;"><strong>Evaluation considerations:</strong> Noise reduction, weak-defect visibility, feature preservation, false detections, and downstream sensitivity</p>
+        </div>
+      </div>
+
+      <div class="card" style="padding:18px; margin-top:14px;">
+        <h3 style="margin-top:0;">Results Gallery</h3>
+        <p class="muted" style="text-align:center;padding:40px;color: red;">Original customer images, anomaly maps, and denoising comparisons are omitted due to data confidentiality.</p>
+      </div>
+
+      <div class="card" style="padding:18px; margin-top:14px;">
+        <h3 style="margin-top:0;">End Result</h3>
+        <ul class="bullets">
+            <li>Reproducible full-frame denoising and matched-region comparisons on side-edge inspection images.</li>
+            <li>An engineering review workflow for evaluating noise suppression without unnecessarily removing meaningful defects.</li>
+            <li>Exploratory denoising and anomaly-analysis results are distinguished from measured detection accuracy and production validation.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>© <span id="y"></span> Dr. Saqib Bhatti</p>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

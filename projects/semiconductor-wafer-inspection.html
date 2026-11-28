@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Semiconductor Wafer Inspection with AI, Deep Learning &amp; Defect-Preserving Denoising — Dr. Saqib Bhatti</title>
+  <meta name="description" content="AI-powered semiconductor wafer inspection R&amp;D using deep learning, fine-defect analysis, anomaly detection, and defect-preserving denoising." />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+  <link rel="stylesheet" href="../style.css" />
+  <style>
+    .wafer-shot{ margin:0; min-width:0; }
+    .wafer-shot a{
+      display:block; border-radius:10px; overflow:hidden;
+      background:rgba(128,128,128,.08); border:1px solid var(--border);
+    }
+    .wafer-shot img{
+      display:block; width:100%; height:auto;
+      aspect-ratio:1/1; object-fit:contain;
+      transition:transform .2s ease;
+    }
+    .wafer-shot a:hover img{ transform:scale(1.02); }
+    .wafer-wide{ margin-top:16px; }
+    .wafer-wide img{ aspect-ratio:1672/658; }
+    .wafer-shot figcaption{ font-size:13px; margin-top:8px; }
+    .wafer-row{
+      display:grid; grid-template-columns:repeat(3, minmax(0, 1fr));
+      gap:16px; margin-top:16px;
+    }
+    @media (max-width: 720px){
+      .wafer-row{ grid-template-columns:1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="logo" href="../index.html">← Back<span>.</span></a>
+      <nav class="links">
+        <a href="../index.html#projects">Projects</a>
+        <a href="../index.html#contact" class="btn">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="section">
+      <div class="section-head">
+        <h2>Semiconductor Wafer Inspection with AI, Deep Learning &amp; Defect-Preserving Denoising</h2>
+        <p>Deep Learning · Micro-Defects · Anomaly Detection · Defect-Preserving Denoising</p>
+      </div>
+
+      <div class="card" style="padding:18px;">
+        <h3 style="margin-top:0;">Overview</h3>
+        <p class="muted">AI-based inspection research and development for silicon wafer and die imagery, with emphasis on detecting and analyzing subtle defects against dense, repetitive structures. The project combines full-die and region-specific inspection, deep learning-based defect localization, anomaly detection, and defect-preserving denoising. The goal is to suppress unwanted acquisition noise without losing fine scratches, small particles, weak defect signals, or legitimate patterned structures.</p>
+
+        <div class="tags" style="margin-top:14px">
+          <span style="display:inline-flex;align-items:center;gap:6px;"><span style="font-size:16px;">🔬</span> Wafer Inspection</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;"><span style="font-size:16px;">🎯</span> Micro-Defects</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;"><span style="font-size:16px;">🧩</span> Pattern Analysis</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;"><span style="font-size:16px;">🔍</span> Anomaly Analysis</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;"><span style="font-size:16px;">🧠</span> Deep Learning</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;"><span style="font-size:16px;">✨</span> Defect-Preserving Denoising</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;"><i class="devicon-pytorch-original colored" style="font-size:16px;"></i> PyTorch</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;"><i class="devicon-python-plain colored" style="font-size:16px;"></i> Python</span>
+          <span style="display:inline-flex;align-items:center;gap:6px;"><i class="devicon-opencv-plain colored" style="font-size:16px;"></i> OpenCV</span>
+        </div>
+        <div style="margin-top:16px;">
+          <a href="https://github.com/drsaqibbhatti/Semiconductor-Wafer-Inspection-with-AI-Deep-Learning-and-Denoising" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:8px;color:#fff;text-decoration:none;padding:10px 16px;background:#2E2D2D;border-radius:8px;transition:background .2s;font-weight:600;">
+            <i class="devicon-github-original" style="font-size:22px;"></i>
+            <span>View GitHub Code</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="grid two" style="margin-top:14px;">
+        <div class="card" style="padding:18px;">
+          <h3 style="margin-top:0;">Problem</h3>
+          <ul class="bullets">
+            <li>Repetitive wafer and die structures make small defect signals difficult to distinguish from normal pattern variation.</li>
+            <li>Compact particles, thin scratches, diffuse stains, and pattern abnormalities have different spatial characteristics.</li>
+            <li>Resizing, noise, and contrast changes can reduce the visibility of fine defects.</li>
+            <li>Localized inspection decisions require spatial context and region-specific understanding of normal geometry.</li>
+            <li>Aggressive denoising can suppress legitimate defect signals or distort fine patterned edges.</li>
+          </ul>
+        </div>
+
+        <div class="card" style="padding:18px;">
+          <h3 style="margin-top:0;">Solution</h3>
+          <ul class="bullets">
+            <li>Analyze full-die context together with native-resolution corner and localized inspection regions.</li>
+            <li>Use ROI-aware and morphology-aware analysis to distinguish normal repetitive structures from candidate defects.</li>
+            <li>Review different defect morphologies and select suitable localization and anomaly-analysis approaches.</li>
+            <li>Investigate deep learning-based detection, segmentation, and anomaly scoring for fine-defect localization.</li>
+            <li>Evaluate classical denoising baselines and learned denoising approaches, comparing original and processed images at identical ROI coordinates.</li>
+            <li>Assess image enhancement against downstream defect sensitivity and pattern preservation, rather than image smoothness alone.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="grid two" style="margin-top:14px;">
+        <div class="card" style="padding:18px;">
+          <h3 style="margin-top:0;">My Role</h3>
+          <ul class="bullets">
+            <li>Analyze representative wafer and die images across full-die and localized inspection regions.</li>
+            <li>Review defect annotations for particles, scratches, stains, and structural pattern abnormalities.</li>
+            <li>Investigate region-specific reference patterns and fine-feature localization methods.</li>
+            <li>Evaluate how spatial resolution, contrast, and image quality affect the visibility of small defect features.</li>
+            <li>Develop an engineering inspection strategy based on region context, defect morphology, and candidate defect review.</li>
+            <li>Investigate defect-preserving denoising to improve image usability while maintaining fine-defect visibility.</li>
+            <li>Design evaluation workflows for deep learning-based localization, anomaly analysis, and image preprocessing.</li>
+          </ul>
+        </div>
+
+        <div class="card" style="padding:18px;">
+          <h3 style="margin-top:0;">Implementation</h3>
+          <p class="muted" style="display:flex;align-items:center;gap:8px;"><i class="devicon-python-plain colored" style="font-size:20px;"></i> <strong>Language:</strong> Python</p>
+          <p class="muted"><strong>Libraries / development stack:</strong></p>
+          <div style="display:flex;gap:12px;align-items:center;margin-top:8px;flex-wrap:wrap;">
+            <span style="display:flex;align-items:center;gap:6px;"><i class="devicon-opencv-plain colored" style="font-size:20px;"></i> OpenCV</span>
+            <span style="display:flex;align-items:center;gap:6px;"><i class="devicon-pytorch-original colored" style="font-size:20px;"></i> PyTorch</span>
+            <span style="display:flex;align-items:center;gap:6px;"><i class="devicon-numpy-plain colored" style="font-size:20px;"></i> NumPy</span>
+          </div>
+          <p class="muted" style="margin-top:12px;"><strong>Methods:</strong> ROI analysis, pattern analysis, deep learning-based detection and segmentation, exploratory anomaly detection, and defect-preserving denoising</p>
+          <p class="muted" style="margin-top:12px;"><strong>Defect categories:</strong> Particles, scratches, stains, and pattern abnormalities</p>
+          <p class="muted" style="margin-top:12px;"><strong>Inspection workflow:</strong> Full-die context → region selection → noise analysis / denoising → AI-based candidate localization → morphology review → region-specific decision</p>
+          <p class="muted" style="margin-top:12px;"><strong>Validation considerations:</strong> Fine-feature visibility, edge and pattern preservation, defect sensitivity, false detections, and inference time</p>
+        </div>
+      </div>
+
+      <div class="card" style="padding:18px; margin-top:14px;">
+        <h3 style="margin-top:0;">Defect-Preserving Denoising</h3>
+        <p class="muted">
+          Denoising is treated as an inspection preprocessing problem, not simply an image enhancement task.
+          On a semiconductor wafer, fine defects and normal periodic features can have similar spatial characteristics to noise.
+          Excessive filtering may erase weak scratches, small particles, or narrow edges.
+        </p>
+        <ul class="bullets">
+          <li><strong>Classical baseline:</strong> investigate Non-Local Means (NLM) and other edge-preserving filters.</li>
+          <li><strong>Deep learning:</strong> investigate learned denoising methods with fine-feature preservation as an explicit objective.</li>
+          <li><strong>Matched comparisons:</strong> compare original and denoised images at native resolution using identical ROIs and display scales.</li>
+          <li><strong>Inspection-oriented validation:</strong> assess defect visibility, localization sensitivity, false detections, and preservation of normal patterned structures before integrating a denoiser.</li>
+        </ul>
+        <p class="muted" style="font-size:12px;">These are R&amp;D methods and evaluation objectives; verified comparative metrics will be added when available.</p>
+      </div>
+
+      <div class="card" style="padding:18px; margin-top:14px;">
+        <h3 style="margin-top:0;">Results Gallery</h3>
+        <p class="muted">Representative wafer inspection images, defect-analysis examples, and denoising comparisons. Click an image to open the full-resolution file.</p>
+        <!-- Row 1: wide overview image (1672x658) -->
+        <figure class="wafer-shot wafer-wide">
+          <a href="../assets/projects/wafer-inspection/image1.png" target="_blank" rel="noopener noreferrer">
+            <img src="../assets/projects/wafer-inspection/image1.png" alt="Wafer inspection overview" width="1672" height="658" decoding="async">
+          </a>
+          <figcaption class="muted">Wafer inspection image 01</figcaption>
+        </figure>
+
+        <!-- Row 2: three square images (2048x2048) -->
+        <div class="wafer-row">
+          <figure class="wafer-shot">
+            <a href="../assets/projects/wafer-inspection/image2.jpg" target="_blank" rel="noopener noreferrer">
+              <img src="../assets/projects/wafer-inspection/image2.jpg" alt="Wafer inspection sample 2" width="2048" height="2048" loading="lazy" decoding="async">
+            </a>
+            <figcaption class="muted">Wafer inspection image 02</figcaption>
+          </figure>
+          <figure class="wafer-shot">
+            <a href="../assets/projects/wafer-inspection/array_corner_NG_contour_overlay.jpg" target="_blank" rel="noopener noreferrer">
+              <img src="../assets/projects/wafer-inspection/array_corner_NG_contour_overlay.jpg" alt="Array corner region with NG defect contour overlay" width="2048" height="2048" loading="lazy" decoding="async">
+            </a>
+            <figcaption class="muted">Array corner — NG contour overlay</figcaption>
+          </figure>
+          <figure class="wafer-shot">
+            <a href="../assets/projects/wafer-inspection/pad_rows_and_seal_NG_contour_overlay.jpg" target="_blank" rel="noopener noreferrer">
+              <img src="../assets/projects/wafer-inspection/pad_rows_and_seal_NG_contour_overlay.jpg" alt="Pad rows and seal region with NG defect contour overlay" width="2048" height="2048" loading="lazy" decoding="async">
+            </a>
+            <figcaption class="muted">Pad rows &amp; seal — NG contour overlay</figcaption>
+          </figure>
+        </div>
+        <p class="muted" style="margin-top:16px;font-size:12px;">Gallery images are illustrative unless accompanied by verified model outputs and evaluation results. Only publish images that are authorized for public disclosure.</p>
+      </div>
+
+      <div class="card" style="padding:18px; margin-top:14px;">
+        <h3 style="margin-top:0;">End Result</h3>
+        <ul class="bullets">
+            <li>Region-aware analysis of representative wafer and die inspection images, including localized defect annotations.</li>
+            <li>A morphology-based inspection strategy for distinguishing different candidate defects against repetitive backgrounds.</li>
+            <li>Defect-preserving denoising and AI inspection research workflow designed to retain subtle defects and periodic structures.</li>
+            <li>Code, sample images, and evaluation demonstrations are being added to the GitHub repository. Production deployment and quantitative detection performance are not claimed.</li>
+        </ul>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>© <span id="y"></span> Dr. Saqib Bhatti</p>
+    </footer>
+  </main>
+
+  <script>
+    document.getElementById("y").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

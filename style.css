@@ -78,6 +78,8 @@ body{
   text-decoration:none;
   color:var(--text);
   font-size:18px;
+  white-space:nowrap;
+  margin-right:16px;
 }
 .logo span{opacity:.7}
 
@@ -347,6 +349,94 @@ body{
   background: var(--card);
   border-radius:999px;
   white-space:nowrap;
+}
+
+/* experience: vertical timeline */
+.xp{
+  --xp-date-w:130px;
+  --xp-gap:40px;
+  --xp-line-x:calc(var(--xp-date-w) + var(--xp-gap) / 2);
+  list-style:none;
+  margin:0;
+  padding:0;
+  position:relative;
+}
+.xp::before{
+  content:"";
+  position:absolute;
+  left:calc(var(--xp-line-x) - 1px);
+  top:12px; bottom:12px;
+  width:2px;
+  background:linear-gradient(180deg, #0ea5a4, var(--border) 30%);
+}
+.xp-item{
+  --pad:22px;
+  display:grid;
+  grid-template-columns:var(--xp-date-w) minmax(0, 1fr);
+  gap:var(--xp-gap);
+  position:relative;
+  margin-bottom:14px;
+}
+.xp-item:last-child{margin-bottom:0}
+.xp-compact{--pad:14px}
+.xp-item::before{
+  content:"";
+  position:absolute;
+  left:calc(var(--xp-line-x) - 7px);
+  top:calc(var(--pad) + 4px);
+  width:14px; height:14px;
+  border-radius:50%;
+  background:var(--bg);
+  border:2px solid #0ea5a4;
+  box-sizing:border-box;
+}
+.xp-current::before{
+  background:#0ea5a4;
+  box-shadow:0 0 0 5px rgba(14,165,164,.2);
+}
+.xp-date{
+  margin:0;
+  padding-top:var(--pad);
+  text-align:right;
+  color:var(--muted);
+  font-weight:800;
+  font-size:13px;
+  line-height:1.5;
+}
+.xp-now{
+  display:block;
+  width:fit-content;
+  margin:6px 0 0 auto;
+  padding:3px 9px;
+  border-radius:999px;
+  background:rgba(14,165,164,.12);
+  border:1px solid rgba(14,165,164,.4);
+  color:var(--text);
+  font-size:11px;
+  letter-spacing:.3px;
+  text-transform:uppercase;
+}
+.xp-card{padding:var(--pad) 22px}
+.xp-card h3{margin:0; font-size:17px; line-height:1.35}
+.xp-org{margin:4px 0 0; font-size:14px}
+.xp-note{margin:8px 0 0; font-size:14px; line-height:1.6}
+.xp-current .xp-card{
+  border-color:rgba(14,165,164,.45);
+  padding:26px 26px 22px;
+}
+.xp-current{--pad:26px}
+.xp-current .xp-card h3{font-size:20px}
+
+@media (max-width: 720px){
+  .xp{--xp-line-x:8px}
+  .xp-item{
+    grid-template-columns:minmax(0, 1fr);
+    gap:6px;
+    padding-left:28px;
+  }
+  .xp-item::before{top:3px}
+  .xp-date{text-align:left; padding-top:0}
+  .xp-now{display:inline-block; margin:0 0 0 8px; vertical-align:1px}
 }
 
 /* lists */
