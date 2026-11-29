@@ -503,7 +503,24 @@ def build_offline(page: str) -> tuple[str, int]:
     # in the offline copy, "PDF" means "this portfolio as a PDF"
     out = out.replace('data-en="Download PDF résumé" data-ko="PDF 이력서 다운로드">Download PDF résumé',
                       'data-en="Download PDF" data-ko="PDF 다운로드">Download PDF')
+    # ...and a separate button gives the short résumé PDF (English or Korean)
+    out, n_hero = re.subn(r'(<div class="hero-actions"><a\b.*?</a>)', lambda m: m.group(1) + RESUME_BTN,
+                          out, count=1, flags=re.S)
+    out, n_close = re.subn(r'(<div class="closing-actions">.*?)(</div></section>)',
+                           lambda m: m.group(1) + RESUME_BTN + m.group(2), out, count=1, flags=re.S)
+    if not (n_hero and n_close):
+        print("WARNING: could not place every 'Download Resume' button")
     return out, total
+
+
+RESUME_FILES = {"en": "resume_ENG.pdf", "ko": "resume_KR.pdf"}
+RESUME_BTN = (
+    f'<a class="secondary" href="{SITE}/{RESUME_FILES["en"]}" data-resume-btn target="_blank" rel="noopener">'
+    '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+    'stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">'
+    '<path d="M14 3H6v18h12V7z"/><path d="M14 3v4h4M9 13h6M9 17h6"/></svg>'
+    '<span data-en="Download Resume" data-ko="이력서 다운로드">Download Resume</span></a>'
+)
 
 
 # --------------------------------------------------------------------------
@@ -518,26 +535,39 @@ BROWSERS = [
 ]
 
 PDF_NAMES = {"en": "Dr_Saqib_Bhatti_Portfolio.pdf", "ko": "Dr_Saqib_Bhatti_Portfolio_KR.pdf"}
+RESUME_NAMES = {"en": "Dr_Saqib_Bhatti_Resume_ENG.pdf", "ko": "Dr_Saqib_Bhatti_Resume_KR.pdf"}
 
 OFFLINE_PDF_SCRIPT = r"""
 <script>
 (function(){
- var names={en:'%(en)s',ko:'%(ko)s'};
- function download(lang){
-  var el=document.getElementById('portfolio-pdf-'+lang)||document.getElementById('portfolio-pdf-en');
-  if(!el){window.print();return;}
+ var names={'portfolio-pdf':{en:'%(en)s',ko:'%(ko)s'},'resume-pdf':{en:'%(r_en)s',ko:'%(r_ko)s'}};
+ var site={en:'%(site)s/%(rf_en)s',ko:'%(site)s/%(rf_ko)s'};
+ function lang(){return document.documentElement.lang==='ko'?'ko':'en';}
+ function download(kind,l){
+  var el=document.getElementById(kind+'-'+l);
+  if(!el)return false;
   var bin=atob(el.textContent.replace(/\s+/g,'')),bytes=new Uint8Array(bin.length);
   for(var i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
   var url=URL.createObjectURL(new Blob([bytes],{type:'application/pdf'}));
-  var a=document.createElement('a');a.href=url;a.download=names[el.id.slice(-2)]||names.en;
+  var a=document.createElement('a');a.href=url;a.download=names[kind][l];
   document.body.appendChild(a);a.click();
   setTimeout(function(){URL.revokeObjectURL(url);a.remove();},2000);
+  return true;
  }
+ function syncResume(){
+  document.querySelectorAll('[data-resume-btn]').forEach(function(a){a.href=site[lang()];});
+ }
+ syncResume();
+ new MutationObserver(syncResume).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
  document.addEventListener('click',function(e){
-  var a=e.target.closest&&e.target.closest('[data-pdf-en]');
-  if(!a)return;
+  var t=e.target.closest&&e.target.closest('[data-pdf-en],[data-resume-btn]');
+  if(!t)return;
+  if(t.hasAttribute('data-resume-btn')){
+   if(download('resume-pdf',lang()))e.preventDefault();   /* else: open the online copy */
+   return;
+  }
   e.preventDefault();
-  download(document.documentElement.lang==='ko'?'ko':'en');
+  if(!download('portfolio-pdf',lang())&&!download('portfolio-pdf','en'))window.print();
  },true);
 })();
 </script>
@@ -595,7 +625,20 @@ def embed_pdfs(offline_html: str, pdfs: dict[str, bytes]) -> str:
         + base64.b64encode(data).decode("ascii") + "</script>\n"
         for lang, data in pdfs.items()
     )
-    script = OFFLINE_PDF_SCRIPT % PDF_NAMES
+    # the short résumé PDFs are small: embed them too, so both buttons work offline
+    for lang, name in RESUME_FILES.items():
+        f = ROOT / name
+        if f.is_file():
+            blobs += (f'<script type="application/octet-stream" id="resume-pdf-{lang}">'
+                      + base64.b64encode(f.read_bytes()).decode("ascii") + "</script>\n")
+            print(f"  embedded {name}: {f.stat().st_size / 1e6:.2f} MB")
+        else:
+            print(f"WARNING: {name} not found, 'Download Resume' will open the online copy")
+    script = OFFLINE_PDF_SCRIPT % {
+        "en": PDF_NAMES["en"], "ko": PDF_NAMES["ko"],
+        "r_en": RESUME_NAMES["en"], "r_ko": RESUME_NAMES["ko"],
+        "site": SITE, "rf_en": RESUME_FILES["en"], "rf_ko": RESUME_FILES["ko"],
+    }
     return offline_html.replace("</body>", blobs + script + "</body>", 1)
 
 
