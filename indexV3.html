@@ -1,0 +1,2045 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Dr. DM Saqib Bhatti - AI Vision Engineer · Project Lead - Industrial AOI</title>
+  <meta name="description" content="Deep Learning & AI expert with 16+ years of experience in Industrial AI, Defect Detection, and AOI systems." />
+  <meta property="og:title" content="Dr. DM Saqib Bhatti - AI Vision Engineer · Project Lead - Industrial AOI" />
+  <meta property="og:description" content="Industrial AI • AOI • Defect Detection • Real-time Deep Learning" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=1200&h=630&fit=crop&q=80" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="theme-color" content="#070A12" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+  <link rel="stylesheet" href="style.css" />
+  <link rel="icon" type="image/png" href="face.png" />
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CBB43N43R8"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    gtag('config', 'G-CBB43N43R8');
+  </script>
+</head>
+
+
+<style>
+  .chat-backdrop{
+    position:fixed; inset:0; z-index:9998;
+    background:rgba(0,0,0,.5);
+    display:none;
+  }
+  .chat-fab{
+    position:fixed; right:18px; bottom:18px; z-index:9999;
+    border:0; border-radius:999px; padding:12px 14px;
+    font-weight:800; cursor:pointer;
+    background:rgba(255,255,255,.92); color:#070A12;
+    box-shadow:0 12px 30px rgba(0,0,0,.25);
+    display:flex; align-items:center; gap:8px;
+  }
+  .chat-fab img{
+    width:32px; height:32px; border-radius:50%;
+    object-fit:cover;
+  }
+  .chatbox{
+    position:fixed; right:18px; bottom:70px; z-index:9999;
+    width:min(380px, calc(100vw - 36px));
+    height:520px; display:none;
+    border-radius:18px; overflow:hidden;
+    border:1px solid rgba(255,255,255,.12);
+    background:rgba(10,12,20,.92);
+    box-shadow:0 18px 60px rgba(0,0,0,.35);
+  }
+  .chatbox header{
+    padding:12px 14px; font-weight:900;
+    display:flex; justify-content:space-between; align-items:center;
+    border-bottom:1px solid rgba(255,255,255,.10);
+    color:rgba(255,255,255,.9);
+  }
+  .chatbox header button{
+    border:0; background:transparent; color:rgba(255,255,255,.75);
+    font-size:18px; cursor:pointer;
+  }
+  .chatlog{ padding:12px 14px; height:410px; overflow:auto; color:rgba(255,255,255,.9); }
+  .msg{ margin:10px 0; display:flex; gap:8px; align-items:flex-start; }
+  .msg-avatar{
+    width:28px; height:28px; border-radius:50%;
+    object-fit:cover; flex-shrink:0;
+  }
+  .user-avatar-icon{
+    width:28px; height:28px; border-radius:50%;
+    background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+    animation:userPulse 2s ease-in-out infinite;
+  }
+  .user-avatar-icon::before{
+    content:"";
+    width:10px; height:10px;
+    border-radius:50%;
+    background:white;
+    position:relative;
+    top:-2px;
+  }
+  .user-avatar-icon::after{
+    content:"";
+    width:16px; height:12px;
+    border-radius:50% 50% 0 0;
+    background:white;
+    position:absolute;
+    bottom:2px;
+  }
+  @keyframes userPulse{
+    0%, 100%{ transform:scale(1); }
+    50%{ transform:scale(1.05); }
+  }
+  .msg-content{
+    padding:10px 12px; border-radius:14px; line-height:1.35; flex:1;
+  }
+  .me .msg-content{ background:rgba(255,255,255,.10); }
+  .bot .msg-content{ background:rgba(99,102,241,.18); }
+  .typing-indicator{
+    display:inline-block;
+  }
+  .typing-indicator span{
+    display:inline-block;
+    width:8px; height:8px;
+    border-radius:50%;
+    background:rgba(255,255,255,.5);
+    margin:0 2px;
+    animation:typing 1.4s infinite;
+  }
+  .typing-indicator span:nth-child(2){ animation-delay:.2s; }
+  .typing-indicator span:nth-child(3){ animation-delay:.4s; }
+  @keyframes typing{
+    0%, 60%, 100%{ opacity:.3; transform:translateY(0); }
+    30%{ opacity:1; transform:translateY(-10px); }
+  }
+  .chatinput{ display:flex; gap:8px; padding:12px; border-top:1px solid rgba(255,255,255,.10); }
+  .chatinput input{
+    flex:1; border-radius:12px; border:1px solid rgba(255,255,255,.14);
+    background:rgba(255,255,255,.06); color:rgba(255,255,255,.92);
+    padding:10px 12px; outline:none;
+  }
+  .chatinput button{
+    border:0; border-radius:12px; padding:10px 12px; font-weight:900;
+    background:rgba(255,255,255,.92); color:#070A12; cursor:pointer;
+  }
+</style>
+
+<div class="chat-backdrop" id="chatBackdrop"></div>
+
+<button class="chat-fab" id="chatFab"><img src="face.png" alt="Saqib" />Ask SaqiAI</button>
+
+<div class="chatbox" id="chatBox">
+  <header>
+    <span>SaqiAI</span>
+    <button id="chatClose" aria-label="Close">✕</button>
+  </header>
+  <div class="chatlog" id="chatLog">
+  </div>
+  <div class="chatinput">
+    <input id="chatInput" placeholder="Type a question..." />
+    <button id="chatSend">Send</button>
+  </div>
+</div>
+
+<script>
+  const WORKER_URL = "https://saqib.saqibbhatti128.workers.dev";
+
+  const fab = document.getElementById("chatFab");
+  const box = document.getElementById("chatBox");
+  const backdrop = document.getElementById("chatBackdrop");
+  const closeBtn = document.getElementById("chatClose");
+  const log = document.getElementById("chatLog");
+  const input = document.getElementById("chatInput");
+  const sendBtn = document.getElementById("chatSend");
+
+  function escapeHtml(s){
+    return s.replace(/[&<>"']/g, m => ({
+      "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;"
+    }[m]));
+  }
+
+  function labelFromUrl(url){
+    try{
+      const u = new URL(url);
+      if (u.hash && u.hash.length > 1) return u.hash.slice(1);
+      const parts = u.pathname.split("/").filter(Boolean);
+      let last = parts.length ? parts[parts.length - 1] : u.hostname;
+      last = last.replace(".html","").replace(/[-_]+/g," ");
+      return last.replace(/\b\w/g, c => c.toUpperCase());
+    } catch {
+      return "Link";
+    }
+  }
+
+  function linkify(text){
+    const safe = escapeHtml(text);
+    return safe
+      .replace(/(https?:\/\/[^\s)]+)\b/g, (match) => {
+        const label = labelFromUrl(match);
+        return `<a class="chat-link" href="${match}" target="_blank" rel="noreferrer">${label}</a>`;
+      })
+      .replace(/\n/g, "<br>");
+  }
+
+  function addMsg(text, who){
+    const d = document.createElement("div");
+    d.className = "msg " + who;
+    
+    let avatar;
+    if (who === "bot") {
+      avatar = document.createElement("img");
+      avatar.className = "msg-avatar";
+      avatar.src = "face.png";
+      avatar.alt = "Saqib";
+    } else {
+      avatar = document.createElement("div");
+      avatar.className = "user-avatar-icon";
+    }
+    
+    const content = document.createElement("div");
+    content.className = "msg-content";
+    content.innerHTML = linkify(text);
+    
+    if (who === "bot") d.appendChild(avatar);
+    d.appendChild(content);
+    if (who === "me") d.appendChild(avatar);
+    
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  async function typeMessage(text, who){
+    const d = document.createElement("div");
+    d.className = "msg " + who;
+    
+    const avatar = document.createElement("img");
+    avatar.className = "msg-avatar";
+    avatar.src = "face.png";
+    avatar.alt = "Saqib";
+    
+    const content = document.createElement("div");
+    content.className = "msg-content";
+    
+    d.appendChild(avatar);
+    d.appendChild(content);
+    log.appendChild(d);
+    
+    let i = 0;
+    const speed = 30;
+    
+    return new Promise((resolve) => {
+      function type(){
+        if (i < text.length) {
+          content.textContent += text.charAt(i);
+          i++;
+          log.scrollTop = log.scrollHeight;
+          setTimeout(type, speed);
+        } else {
+          // After typing completes, convert URLs to links
+          content.innerHTML = linkify(content.textContent);
+          resolve();
+        }
+      }
+      type();
+    });
+  }
+
+  function showTypingIndicator(){
+    const d = document.createElement("div");
+    d.className = "msg bot";
+    d.id = "typingIndicator";
+    
+    const avatar = document.createElement("img");
+    avatar.className = "msg-avatar";
+    avatar.src = "face.png";
+    avatar.alt = "Saqib";
+    
+    const content = document.createElement("div");
+    content.className = "msg-content";
+    content.innerHTML = '<div class="typing-indicator"><span></span><span></span><span></span></div>';
+    
+    d.appendChild(avatar);
+    d.appendChild(content);
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+  }
+
+  function removeTypingIndicator(){
+    const indicator = document.getElementById("typingIndicator");
+    if (indicator) indicator.remove();
+  }
+
+  function openChat(){
+    box.style.display = "block";
+    backdrop.style.display = "block";
+    input.focus();
+  }
+
+  function closeChat(){
+    box.style.display = "none";
+    backdrop.style.display = "none";
+  }
+
+  async function send(){
+    const text = input.value.trim();
+    if(!text) return;
+    input.value = "";
+    addMsg(text, "me");
+
+    showTypingIndicator();
+
+    try{
+      const r = await fetch(WORKER_URL, {
+        method:"POST",
+        headers:{ "Content-Type":"application/json" },
+        body: JSON.stringify({ message: text })
+      });
+      const data = await r.json();
+      removeTypingIndicator();
+      await typeMessage(data.reply || (data.error ? ("Error: " + data.error) : "No reply returned."), "bot");
+    }catch(e){
+      removeTypingIndicator();
+      await typeMessage("Network error. Please try again.", "bot");
+    }
+  }
+
+  fab.addEventListener("click", openChat);
+  closeBtn.addEventListener("click", closeChat);
+  backdrop.addEventListener("click", closeChat);
+  sendBtn.addEventListener("click", send);
+  input.addEventListener("keydown", (e)=>{ if(e.key==="Enter") send(); });
+
+  // Auto-open chatbox on page load with typing animation
+  window.addEventListener("load", async () => {
+    setTimeout(async () => {
+      openChat();
+      await typeMessage("This is Dr. Saqib's AI Assistant, SaqiAI. How may I help you?", "bot");
+    }, 500);
+  });
+</script>
+
+
+
+<body>
+  <div class="bg"></div>
+
+  <header class="nav">
+    <div class="container nav-inner">
+      <a class="logo" href="#top">Dr. DM. Saqib Bhatti<span>.</span></a>
+
+      <nav class="links">
+        <a href="#experience" class="nav-btn-transparent" data-i18n="Experience">Experience</a>
+        <a href="#projects" class="nav-btn-transparent" data-i18n="Industrial Projects">Industrial Projects</a>
+        <a href="#skills" class="nav-btn-transparent" data-i18n="Skills">Skills</a>
+        <a href="#publications" class="nav-btn-transparent" data-i18n="Publications">Publications</a>
+        <a href="#service" class="nav-btn-transparent" data-i18n="Recognition">Recognition</a>
+        <a href="#contact" class="btn" data-i18n="Contact" id="contact-btn">Contact</a>
+        <div class="theme-toggle">
+          <button class="theme-btn" id="lightBtn" onclick="setTheme('light')">☀️ Light</button>
+          <button class="theme-btn" id="darkBtn" onclick="setTheme('dark')">🌙 Dark</button>
+        </div>
+        <div class="lang-toggle" style="margin-left:12px;">
+          <button class="theme-btn" id="langBtn" onclick="toggleLanguage()" style="min-width:80px;">🇰🇷 한국어</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="card hero-card">
+        <p class="badge" data-i18n="AI Vision Engineer · Ph.D.">AI Vision Engineer · Ph.D.</p>
+
+        <h1><span class="grad">Dr. DM. Saqib Bhatti</span>.</h1>
+
+        <p class="subtitle" data-i18n="AI Vision Engineer · Project Lead - Industrial AOI | 16+ Years Experience">AI Vision Engineer · Project Lead - Industrial AOI | 16+ Years Experience</p>
+
+        <p class="sub" data-i18n="hero-description">
+          A Senior AI & Deep Learning expert with 16+ years of experience specializing in Automated Optical Inspection (AOI),
+          Defect Detection, Industrial AI, and Infrastructure Monitoring Systems- focused on real-time, high-accuracy models using
+          customized object detection, segmentation, classification, anomaly detection, and pose estimation.
+        </p>
+
+        <div class="cta">
+          <a class="ghost" href="#projects" data-i18n="Industrial Projects" id="projects-btn">Industrial Projects</a>
+          <a class="ghost" href="#experience" data-i18n="Experience" id="experience-btn">Experience</a>
+          <a class="ghost" href="#publications" data-i18n="Publications" id="publications-btn">Publications</a>
+
+          <a class="ghost" href="https://github.com/drsaqibbhatti?tab=repositories" target="_blank" rel="noreferrer" id="github-btn">GitHub</a>
+          <a class="ghost" href="https://www.linkedin.com/in/dr-saqib-bhatti-21433b18/" target="_blank" rel="noreferrer" id="linkedin-btn">LinkedIn</a>
+
+          <a class="ghost" href="resume.pdf" target="_blank" id="cv-btn" data-i18n="Download Resume">Download Resume</a>
+        </div>
+
+        <div class="card" style="padding:18px;margin-top:20px;">
+          <h4 style="margin:0 0 12px;font-size:16px;" data-i18n="Core Expertise">Core Expertise</h4>
+          <div style="display:flex;flex-wrap:wrap;gap:16px;line-height:1.8;">
+            <span data-i18n="🤖 Deep Learning">🤖 Deep Learning</span>
+            <span data-i18n="👁️ Computer Vision">👁️ Computer Vision</span>
+            <span data-i18n="🔍 Machine Learning">🔍 Machine Learning</span>
+            <span data-i18n="🧠 Segmentation">🧠 Segmentation</span>
+            <span data-i18n="🎯 Object Detection">🎯 Object Detection</span>
+            <span data-i18n="🏭 Industrial AI / AOI">🏭 Industrial AI / AOI</span>
+            <span>⚙️ PyTorch / TensorFlow</span>
+            <span data-i18n="🚀 TensorRT Optimization">🚀 TensorRT Optimization</span>
+          </div>
+        </div>
+
+        <div class="hero-meta">
+          <div class="meta-card">
+            <p class="meta-k" data-i18n="Current">Current</p>
+            <p class="meta-v" data-i18n="AI Vision Engineer · Project Lead - Industrial AOI">AI Vision Engineer · Project Lead - Industrial AOI</p>
+            <p class="meta-s" data-i18n="R&D Software Department, Hyvision Systems · South Korea">R&D Software Department, Hyvision Systems · South Korea</p>
+          </div>
+          <div class="meta-card">
+            <p class="meta-k" data-i18n="Education">Education</p>
+            <p class="meta-v" data-i18n="MS–PhD, Hanyang University">MS–PhD, Hanyang University</p>
+            <p class="meta-s" data-i18n="Seoul, South Korea (2012–2017)">Seoul, South Korea (2012–2017)</p>
+          </div>
+          <div class="meta-card">
+            <p class="meta-k" data-i18n="Focus">Focus</p>
+            <p class="meta-v" data-i18n="AOI + Real-time Inspection">AOI + Real-time Inspection</p>
+            <p class="meta-s" data-i18n="Defects, anomaly detection, monitoring">Defects, anomaly detection, monitoring</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="section">
+      <div class="section-head">
+        <h2 data-i18n="Experience">Experience</h2>
+        <p data-i18n="exp-description">Industry + research roles across Computer Vision, Industrial AI, and inspection systems.</p>
+      </div>
+
+      <ol class="xp">
+        <li class="xp-item xp-current">
+          <p class="xp-date">Jul 2024 – Present<span class="xp-now">Current</span></p>
+          <article class="card xp-card">
+            <h3 data-i18n="AI Vision Engineer · Project Lead - Industrial AOI">AI Vision Engineer · Project Lead - Industrial AOI</h3>
+            <p class="muted xp-org" data-i18n="R&D Software Department, Hyvision Systems · South Korea">R&amp;D Software Department, Hyvision Systems · South Korea</p>
+            <ul class="clean-list">
+              <li>Technical Project Lead for Apple's large-scale multi-station internal-unit AOI program, leading AI development, model strategy, and technical execution.</li>
+              <li>Coordinate AI engineering teams, customer-facing technical communication, inspection criteria, project milestones, and cross-functional system integration.</li>
+              <li>Oversee end-to-end industrial AI development: dataset quality, annotation review, model training, validation, post-processing, and inspection-unit-level Escape / Overkill evaluation.</li>
+            </ul>
+          </article>
+        </li>
+
+        <li class="xp-item xp-compact">
+          <p class="xp-date">Jan 2024 – Jul 2024</p>
+          <article class="card xp-card">
+            <h3>Sr. AI Researcher</h3>
+            <p class="muted xp-org">Soongsil University, Seoul, South Korea</p>
+            <p class="xp-note">Research and development in AI, neural networks, machine learning, IoT, and vision systems.</p>
+          </article>
+        </li>
+
+        <li class="xp-item xp-compact">
+          <p class="xp-date">Jun 2021 – Dec 2023</p>
+          <article class="card xp-card">
+            <h3>AI Researcher</h3>
+            <p class="muted xp-org">Hanyang University, South Korea</p>
+            <p class="xp-note">Research and development in AI, neural networks, UAVs, machine learning, federated learning, and vision systems.</p>
+          </article>
+        </li>
+
+        <li class="xp-item xp-compact">
+          <p class="xp-date">Jan 2017 – May 2021</p>
+          <article class="card xp-card">
+            <h3>Assistant Professor → Head of Department</h3>
+            <p class="muted xp-org">Dawood University of Engineering &amp; Technology, Pakistan</p>
+            <p class="xp-note">Teaching, supervision, and research; led the department as Head of Department (Nov 2020 – May 2021).</p>
+          </article>
+        </li>
+
+        <li class="xp-item xp-compact">
+          <p class="xp-date">Sep 2012 – Feb 2017</p>
+          <article class="card xp-card">
+            <h3>Research Assistant (MS–PhD)</h3>
+            <p class="muted xp-org">Hanyang University, South Korea</p>
+            <p class="xp-note">MS–PhD track, research and publications.</p>
+          </article>
+        </li>
+
+        <li class="xp-item xp-compact">
+          <p class="xp-date">Jan 2011 – Aug 2012</p>
+          <article class="card xp-card">
+            <h3>BSS Engineer</h3>
+            <p class="muted xp-org">Huawei Technologies, Pakistan</p>
+            <p class="xp-note">BSS engineering experience.</p>
+          </article>
+        </li>
+      </ol>
+
+      <div class="card note">
+        <p class="muted" style="margin:0;">
+          <strong>Academic Qualifications:</strong><br/>
+          MS–PhD (South Korea): Hanyang University, Seoul (Sep 2012 – Feb 2017)<br/>
+          BE (Pakistan): Mehran University of Engineering & Technology (Jan 2007 – Dec 2010)
+        </p>
+      </div>
+    </section>
+
+    <!-- INDUSTRIAL PROJECTS -->
+    <section id="projects" class="section">
+      <div class="section-head">
+        <h2>Industrial Projects</h2>
+      </div>
+
+      <div class="stack">
+
+        <details class="acc card">
+          <summary>
+            <span class="acc-title">Multi-Station Internal-Unit AOI (V57)- Apple
+              <br/><small style="font-size:12px;color:var(--muted);font-weight:400;">Technical Project Leadership · Multi-Model AI · Unit-Level Inspection · System Integration</small>
+            </span>
+            <span class="acc-tag">View</span>
+          </summary>
+          <p class="muted">Technical lead for Apple&#x27;s large-scale automated optical inspection project for internal iPhone assemblies, coordinating end-to-end AI development across multiple inspection stations and diverse component geometries, materials, and defect types.</p>
+          <div class="acc-grid">
+            <div>
+              <h4>Role / Tasks</h4>
+              <ul class="clean-list">
+                <li>Lead the AI development team and own technical planning, model allocation, engineering priorities, and inspection strategy.</li>
+                <li>Coordinate directly with Apple stakeholders and cross-functional engineering teams to align inspection requirements, defect criteria, validation targets, and integration milestones.</li>
+                <li>Define region-specific ROI strategies and select object detection, segmentation, classification, or rule-based inspection according to component geometry and defect characteristics.</li>
+                <li>Oversee dataset preparation, annotation quality, training, validation, model selection, threshold tuning, and error analysis.</li>
+                <li>Drive inspection-unit-level Escape and Overkill evaluation, including frame-to-unit decision aggregation and marginal-defect review.</li>
+                <li>Coordinate model deployment, post-processing integration, and production-oriented simulator validation; use centralized dataset and model-management tools to support development.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Development</h4>
+              <p class="muted"><strong>Language:</strong> Python</p>
+              <p class="muted"><strong>Libraries / Methods:</strong> PyTorch, OpenCV, Object Detection, Segmentation, Classification, Rule-Based Inspection, ROI Processing</p>
+              <h4>Engineering Outcomes</h4>
+              <ul class="clean-list">
+                <li>Established a coordinated multi-model development and validation workflow for a complex, multi-station industrial inspection program.</li>
+                <li>Aligned AI engineering deliverables and customer-facing performance reporting around inspection-unit decision quality.</li>
+                <li>Ongoing development and system integration, with emphasis on reducing missed defects and false rejects.</li>
+              </ul>
+              <p class="muted" style="font-size:12px;">Customer-specific images, internal implementation details, and performance figures are not disclosed.</p>
+            </div>
+          </div>
+          <div class="acc-actions">
+            <a class="btn-sm" href="https://github.com/drsaqibbhatti/iphone-Multi-Station-Internal-Unit-AOI" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;background:#2E2D2D;"><i class="devicon-github-original" style="font-size:16px;"></i> View GitHub Code</a>
+            <a class="btn-sm" href="projects/iphone-internal-unit-aoi.html" style="background:#3E5C3E;">View Project Details</a>
+          </div>
+        </details>
+
+        <details class="acc card">
+          <summary>
+            <span class="acc-title">Semiconductor Wafer Inspection with AI, Deep Learning &amp; Defect-Preserving Denoising
+              <br/><small style="font-size:12px;color:var(--muted);font-weight:400;">Deep Learning · Micro-Defects · Anomaly Detection · Defect-Preserving Denoising</small>
+            </span>
+            <span class="acc-tag">View</span>
+          </summary>
+          <p class="muted">AI-based semiconductor wafer and die inspection R&amp;D combining deep learning, localized defect analysis, and defect-preserving denoising to distinguish particles, fine scratches, stains, and pattern abnormalities from repetitive semiconductor structures.</p>
+          <div class="acc-grid">
+            <div>
+              <h4>Role / Tasks</h4>
+              <ul class="clean-list">
+                <li>Analyze full-die imagery and localized inspection regions to distinguish normal repeating structures from candidate defect features.</li>
+                <li>Review compact particles, thin scratches, diffuse stains, and structural pattern damage using morphology-aware inspection strategies.</li>
+                <li>Investigate region-specific reference patterns, native-resolution processing, and localized defect analysis for subtle anomalies.</li>
+                <li>Study how image noise, contrast, and spatial resolution affect fine-feature visibility and downstream inspection decisions.</li>
+                <li>Investigate deep learning-based detection, segmentation, and anomaly localization for small, low-contrast defects.</li>
+                <li>Evaluate defect-preserving denoising strategies to suppress acquisition noise without erasing fine scratches, particles, or patterned edges.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Development</h4>
+              <p class="muted"><strong>Language:</strong> Python</p>
+              <p class="muted"><strong>Libraries / Methods:</strong> PyTorch, OpenCV, NumPy, Deep Learning, Anomaly Detection, ROI Processing, Pattern Analysis, Defect-Preserving Denoising (R&amp;D)</p>
+              <h4>Engineering Outcomes</h4>
+              <ul class="clean-list">
+                <li>Region-aware inspection analysis using representative wafer and die imagery with localized defect annotations.</li>
+                <li>Defect-analysis workflow for selecting inspection methods according to defect morphology and patterned background.</li>
+                <li>R&amp;D workflow for comparing denoising approaches and their impact on fine-defect visibility and downstream AI inspection.</li>
+              </ul>
+              <p class="muted" style="font-size:12px;">Exploratory inspection analysis; production accuracy and deployment status are not asserted.</p>
+            </div>
+          </div>
+          <div class="acc-actions">
+            <a class="btn-sm" href="https://github.com/drsaqibbhatti/Semiconductor-Wafer-Inspection-with-AI-Deep-Learning-and-Denoising" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;background:#2E2D2D;"><i class="devicon-github-original" style="font-size:16px;"></i> View GitHub Code</a>
+            <a class="btn-sm" href="projects/semiconductor-wafer-inspection.html" style="background:#3E5C3E;">View Project Details</a>
+          </div>
+        </details>
+
+        <details class="acc card">
+          <summary>
+            <span class="acc-title">AOI System for iPhone Side-Edge Inspection- Apple
+              <br/><small style="font-size:12px;color:var(--muted);font-weight:400;">Fine Scratches · Edge Anomalies · Low-Contrast Defects · Defect-Preserving Denoising</small>
+            </span>
+            <span class="acc-tag">View</span>
+          </summary>
+          <p class="muted">AI-assisted inspection research and development for narrow, reflective iPhone side-edge regions, focusing on weak defects that can be difficult to distinguish from machining texture, illumination variation, and image noise.</p>
+          <div class="acc-grid">
+            <div>
+              <h4>Role / Tasks</h4>
+              <ul class="clean-list">
+                <li>Analyze high-aspect-ratio grayscale inspection strips and localized edge regions for fine scratches, surface anomalies, and subtle structural variations.</li>
+                <li>Investigate anomaly localization and region-specific defect analysis in reflective, low-contrast surfaces.</li>
+                <li>Evaluate Non-Local Means (NLM) denoising to suppress image noise while preserving faint scratches and legitimate edge structures.</li>
+                <li>Compare original and denoised regions at identical coordinates and intensity scales to assess defect visibility and avoid erasing small features.</li>
+                <li>Review the trade-off between image enhancement, false detections, and sensitivity to weak defects before downstream inspection validation.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Development</h4>
+              <p class="muted"><strong>Language:</strong> Python</p>
+              <p class="muted"><strong>Libraries / Methods:</strong> OpenCV, NumPy, Non-Local Means (NLM), Image Processing, Anomaly Analysis, ROI Processing</p>
+              <h4>Engineering Outcomes</h4>
+              <ul class="clean-list">
+                <li>Conducted reproducible denoising experiments using full edge-region inspection images and matched ROI comparisons.</li>
+                <li>Established a defect-preservation review approach for assessing noise reduction before model-level and production validation.</li>
+              </ul>
+              <p class="muted" style="font-size:12px;">Denoising and anomaly-review experiments are distinguished from validated production detection performance.</p>
+            </div>
+          </div>
+          <div class="acc-actions">
+            <a class="btn-sm" href="https://github.com/drsaqibbhatti/iPhone-Side-Edge-AOI-Inspection-with-Defect-Preserving-Denoising" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;background:#2E2D2D;"><i class="devicon-github-original" style="font-size:16px;"></i> View GitHub Code</a>
+            <a class="btn-sm" href="projects/iphone-side-edge-inspection.html" style="background:#3E5C3E;">View Project Details</a>
+          </div>
+        </details>
+
+        <details class="acc card">
+          <summary>
+            <span class="acc-title">Gesture Recognition System for Laser Machine Safety Control- Apple
+              <br/><small style="font-size:12px;color:var(--muted);font-weight:400;">ToF · Detection + Time-series</small>
+            </span>
+            <span class="acc-tag">View</span>
+          </summary>
+          <p class="muted">Two-stage system for safety: human detection + 3D time-series gesture classification (6 gestures).</p>
+          <div class="acc-grid">
+            <div>
+              <h4>Role / Tasks</h4>
+              <ul class="clean-list">
+                <li>Built human detection stage and gesture pipeline with ToF data.</li>
+                <li>Designed time-series classifier for 6 gesture classes.</li>
+                <li>Latency reduction for real-time safety control.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Development</h4>
+              <p class="muted"><strong>Language:</strong> Python</p>
+              <p class="muted"><strong>Libraries:</strong> PyTorch, OpenCV</p>
+              <h4>End Result</h4>
+              <ul class="clean-list">
+                <li>Real-time safety gesture recognition system for laser machines.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="acc-actions" style="display:flex;gap:12px;">
+            <a class="btn-sm" href="https://github.com/drsaqibbhatti/Gesture-Recognition-For-Laser-Machine" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;background:#2E2D2D;"><i class="devicon-github-original" style="font-size:16px;"></i> View GitHub Code</a>
+            <a class="btn-sm" href="projects/gesture-recognition-laser.html" style="background:#3E5C3E;">View Project Details</a>
+          </div>
+        </details>
+
+        <details class="acc card">
+          <summary>
+            <span class="acc-title">AOI System for Apple iPhone Front Glass Surface Inspection- Apple
+              <br/><small style="font-size:12px;color:var(--muted);font-weight:400;">14 defect classes · customized YOLO + SegNExt · TensorRT</small>
+            </span>
+            <span class="acc-tag">View</span>
+          </summary>
+          <p class="muted">AOI system for iPhone front glass surface inspection (scratches, particles, contamination, pinholes, etc.).</p>
+          <div class="acc-grid">
+            <div>
+              <h4>Role / Tasks</h4>
+              <ul class="clean-list">
+                <li>Hybrid inspection: object detection + segmentation for multi-class defect recognition.</li>
+                <li>Integrated customized YOLO style with customized SegNExt segmentation network.</li>
+                <li>Applied TensorRT optimization for real-time deployment.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Development</h4>
+              <p class="muted"><strong>Language:</strong> Python & C#</p>
+              <p class="muted"><strong>Libraries:</strong> PyTorch, customized YOLO style object detection, TensorRT, OpenCV, SegNExt</p>
+              <h4>End Result</h4>
+              <ul class="clean-list">
+                <li>Fast and highly accurate multi-class inspection (14 defect types).</li>
+                <li>Production-grade speed and robustness for high-throughput manufacturing.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="acc-actions" style="display:flex;gap:12px;">
+            <a class="btn-sm" href="https://github.com/drsaqibbhatti/iPhone-Front-Glass-Surface-Inspection-cf" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;background:#2E2D2D;"><i class="devicon-github-original" style="font-size:16px;"></i> View GitHub Code</a>
+            <a class="btn-sm" href="projects/iphone-front-glass-aoi.html" style="background:#3E5C3E;">View Project Details</a>
+          </div>
+        </details>
+
+        <details class="acc card">
+          <summary>
+            <span class="acc-title">PCB Board Defects with Anomaly Detection- Company A
+              <br/><small style="font-size:12px;color:var(--muted);font-weight:400;">Heatmap anomaly detection</small>
+            </span>
+            <span class="acc-tag">View</span>
+          </summary>
+          <p class="muted">Anomaly detection for PCB boards (short circuits, irregular patterns) with reduced labeling needs.</p>
+          <div class="acc-grid">
+            <div>
+              <h4>Role / Tasks</h4>
+              <ul class="clean-list">
+                <li>Designed anomaly pipeline producing heatmap-based defect localization.</li>
+                <li>Handled limited labels using anomaly learning strategy.</li>
+                <li>Optimized post-processing for robust decisions.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Development</h4>
+              <p class="muted"><strong>Language:</strong> Python</p>
+              <p class="muted"><strong>Libraries:</strong> PyTorch, OpenCV, NumPy</p>
+              <h4>End Result</h4>
+              <ul class="clean-list">
+                <li>Reliable PCB anomaly detection with strong localization quality.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="acc-actions" style="display:flex;gap:12px;">
+            <a class="btn-sm" href="https://github.com/drsaqibbhatti/PCB-Board-Defects-with-Anomaly-Detection" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;background:#2E2D2D;"><i class="devicon-github-original" style="font-size:16px;"></i> View GitHub Code</a>
+            <a class="btn-sm" href="projects/pcb-anomaly.html" style="background:#3E5C3E;">View Project Details</a>
+          </div>
+          
+        </details>
+
+        <details class="acc card">
+          <summary>
+            <span class="acc-title">UMP Dot Matrix Pattern Recognition with Object Detection- Apple
+              <br/><small style="font-size:12px;color:var(--muted);font-weight:400;">Micro dot detection · customized YOLO style Object Detection · Pattern Recognition</small>
+            </span>
+            <span class="acc-tag">View</span>
+          </summary>
+          <p class="muted">Detecting micro dot patterns on unit surfaces (circular dot clusters and bar patterns) and classifying each unit as 0/1.</p>
+          <div class="acc-grid">
+            <div>
+              <h4>Role / Tasks</h4>
+              <ul class="clean-list">
+                <li>Implemented customized YOLO style detection pipeline for small-object performance.</li>
+                <li>Key optimizations: higher resolution, feature refinement, anchor tuning for tiny objects.</li>
+                <li>Applied augmentation strategy tailored for pattern consistency under production conditions.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Development</h4>
+              <p class="muted"><strong>Language:</strong> Python, C#</p>
+              <p class="muted"><strong>Libraries:</strong> PyTorch, OpenCV, NumPy</p>
+              <h4>End Result</h4>
+              <ul class="clean-list">
+                <li>Reliable detection of dense, tiny pattern units with production-friendly inference speed.</li>
+                <li>Reduced manual inspection with consistent, measurable detection outputs.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="acc-actions" style="display:flex;gap:12px;">
+            <a class="btn-sm" href="https://github.com/drsaqibbhatti/UMP-Dot-Matrix-Object-Detection" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;background:#2E2D2D;"><i class="devicon-github-original" style="font-size:16px;"></i> View GitHub Code</a>
+            <a class="btn-sm" href="projects/ump-dot-matrix-pattern.html" style="background:#3E5C3E;">View Project Details</a>
+          </div>
+        </details>
+
+        <details class="acc card">
+          <summary>
+            <span class="acc-title">Automated Optical Inspection for iPhone User Side Glass Logo- Apple
+              <br/><small style="font-size:12px;color:var(--muted);font-weight:400;">Segmentation · Logo region defects</small>
+            </span>
+            <span class="acc-tag">View</span>
+          </summary>
+          <p class="muted">Inspection for user-side glass logo area with precision segmentation to detect subtle defects.</p>
+          <div class="acc-grid">
+            <div>
+              <h4>Role / Tasks</h4>
+              <ul class="clean-list">
+                <li>Designed segmentation-based inspection for reflective/low-contrast logo regions.</li>
+                <li>Improved defect localization and classification robustness.</li>
+                <li>Production-ready optimization and validation.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Development</h4>
+              <p class="muted"><strong>Language:</strong> Python</p>
+              <p class="muted"><strong>Libraries:</strong> PyTorch, OpenCV</p>
+              <h4>End Result</h4>
+              <ul class="clean-list">
+                <li>Reliable detection of logo-region defects with stable performance.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="acc-actions">
+            <a class="btn-sm" href="https://github.com/drsaqibbhatti/iPhone-logo-defect-inspection-cf" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;background:#2E2D2D;"><i class="devicon-github-original" style="font-size:16px;"></i> View GitHub Code</a>
+            <a class="btn-sm" href="projects/iphone-logo-inspection.html" style="background:#3E5C3E;">View Project Details</a>
+          </div>
+        </details>
+
+
+        <details class="acc card">
+          <summary>
+            <span class="acc-title">Road Sign Detection for Automated Vehicles- Company D
+              <br/><small style="font-size:12px;color:var(--muted);font-weight:400;">Detection · Real-time</small>
+            </span>
+            <span class="acc-tag">View</span>
+          </summary>
+          <p class="muted">Real-time traffic/road sign detection for automated vehicle use-cases.</p>
+          <div class="acc-grid">
+            <div>
+              <h4>Role / Tasks</h4>
+              <ul class="clean-list">
+                <li>Designed object detection pipeline for road sign recognition.</li>
+                <li>Improved performance in diverse lighting/environment conditions.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Development</h4>
+              <p class="muted"><strong>Language:</strong> Python</p>
+              <p class="muted"><strong>Libraries:</strong> PyTorch, customized YOLO, OpenCV</p>
+              <h4>End Result</h4>
+              <ul class="clean-list">
+                <li>Reliable road sign detection with real-time inference capability.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="acc-actions">
+            <a class="btn-sm" href="https://github.com/drsaqibbhatti/Road-Sign-Detection-for-Automated-Vehicles" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;background:#2E2D2D;"><i class="devicon-github-original" style="font-size:16px;"></i> View GitHub Code</a>
+            <a class="btn-sm" href="projects/road-sign-detection.html" style="background:#3E5C3E;">View Project Details</a>
+          </div>
+        </details>
+
+        <details class="acc card">
+          <summary>
+            <span class="acc-title">AOI System for iPhone Camera-Hole Inspection- Apple
+              <br/><small style="font-size:12px;color:var(--muted);font-weight:400;">Hybrid segmentation · Small/large defects</small>
+            </span>
+            <span class="acc-tag">View</span>
+          </summary>
+          <p class="muted">Camera-hole sidewall defect inspection using hybrid segmentation to handle diverse defect scales.</p>
+          <div class="acc-grid">
+            <div>
+              <h4>Role / Tasks</h4>
+              <ul class="clean-list">
+                <li>Developed hybrid segmentation pipeline for small and large defects.</li>
+                <li>Optimized model inference under production constraints.</li>
+                <li>Improved generalization across variations and reflections.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Development</h4>
+              <p class="muted"><strong>Language:</strong> Python</p>
+              <p class="muted"><strong>Libraries:</strong> PyTorch, OpenCV</p>
+              <h4>End Result</h4>
+              <ul class="clean-list">
+                <li>High-accuracy inspection suitable for real-time line deployment.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="acc-actions">
+            <a class="btn-sm" href="https://github.com/drsaqibbhatti/iphone-camera-hole-inspection-cf" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;background:#2E2D2D;"><i class="devicon-github-original" style="font-size:16px;"></i> View GitHub Code</a>
+            <a class="btn-sm" href="projects/iphone-camera-hole-inspection.html" style="background:#3E5C3E;">View Project Details</a>
+          </div>
+        </details>
+
+        <details class="acc card">
+          <summary>
+            <span class="acc-title">End-to-End System for iPhone Backside Panel Inspection- Apple
+              <br/><small style="font-size:12px;color:var(--muted);font-weight:400;">Severity grading (A–D) · Measurement</small>
+            </span>
+            <span class="acc-tag">View</span>
+          </summary>
+          <p class="muted">Pipeline that detects defects, measures size, and grades severity (A–D).</p>
+          <div class="acc-grid">
+            <div>
+              <h4>Role / Tasks</h4>
+              <ul class="clean-list">
+                <li>Designed multi-stage inspection with detection + measurement.</li>
+                <li>Implemented severity classification based on size/criteria.</li>
+                <li>Improved robustness for varying surface appearance.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Development</h4>
+              <p class="muted"><strong>Language:</strong> Python</p>
+              <p class="muted"><strong>Libraries:</strong> OpenCV, PyTorch</p>
+              <h4>End Result</h4>
+              <ul class="clean-list">
+                <li>Accurate defect grading and automated decision support.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="acc-actions">
+            <a class="btn-sm" href="https://github.com/drsaqibbhatti/iphone-backside-panel-inspection-cf" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;background:#2E2D2D;"><i class="devicon-github-original" style="font-size:16px;"></i> View GitHub Code</a>
+            <a class="btn-sm" href="projects/iphone-backside-panel-inspection.html" style="background:#3E5C3E;">View Project Details</a>
+          </div>
+        </details>
+
+        <details class="acc card">
+          <summary>
+            <span class="acc-title">Automated Ampule Inspection System with Deep Learning- Company G
+              <br/><small style="font-size:12px;color:var(--muted);font-weight:400;">Detection/segmentation · Quality assurance</small>
+            </span>
+            <span class="acc-tag">View</span>
+          </summary>
+          <p class="muted">Deep learning-based ampule inspection system for defect detection and quality control.</p>
+          <div class="acc-grid">
+            <div>
+              <h4>Role / Tasks</h4>
+              <ul class="clean-list">
+                <li>Designed inspection pipeline for ampule defects.</li>
+                <li>Validated model performance under production constraints.</li>
+                <li>Improved reliability via data augmentation and tuning.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Development</h4>
+              <p class="muted"><strong>Language:</strong> Python</p>
+              <p class="muted"><strong>Libraries:</strong> PyTorch, OpenCV</p>
+              <h4>End Result</h4>
+              <ul class="clean-list">
+                <li>Automated, production-ready ampule inspection pipeline.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="acc-actions">
+              <a class="btn-sm" href="https://github.com/drsaqibbhatti/Ampule-Inspection-System" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;background:#2E2D2D;"><i class="devicon-github-original" style="font-size:16px;"></i> View GitHub Code</a>
+              <a class="btn-sm" href="projects/ampule-inspection.html" style="background:#3E5C3E;">View Project Details</a>
+            </div>
+        </details>
+<!-- 
+        <details class="acc card">
+          <summary>
+            <span class="acc-title">Display Chip Inspection System- Samsung SDI
+              <br/><small style="font-size:12px;color:var(--muted);font-weight:400;">High precision inspection</small>
+            </span>
+            <span class="acc-tag">View</span>
+          </summary>
+          <p class="muted">Inspection system for display chips with strong accuracy and robustness requirements.</p>
+          <div class="acc-grid">
+            <div>
+              <h4>Role / Tasks</h4>
+              <ul class="clean-list">
+                <li>Designed vision pipeline for chip inspection and defect localization.</li>
+                <li>Optimized model inference and stability across conditions.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Development</h4>
+              <p class="muted"><strong>Language:</strong> Python</p>
+              <p class="muted"><strong>Libraries:</strong> OpenCV, PyTorch</p>
+              <h4>End Result</h4>
+              <ul class="clean-list">
+                <li>Reliable inspection workflow suitable for industrial QA.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="acc-actions">
+            <a class="btn-sm" href="projects/display-chip-inspection.html" style="background:#3E5C3E;">View Project Details</a>
+          </div>
+        </details> -->
+
+        <details class="acc card">
+          <summary>
+            <span class="acc-title">AOI System for iPhone MIC Hole Inspection- Apple
+              <br/><small style="font-size:12px;color:var(--muted);font-weight:400;">Small defect detection</small>
+            </span>
+            <span class="acc-tag">View</span>
+          </summary>
+          <p class="muted">Inspection pipeline targeting mic-hole region defects with tight tolerance.</p>
+          <div class="acc-grid">
+            <div>
+              <h4>Role / Tasks</h4>
+              <ul class="clean-list">
+                <li>Built AOI pipeline for mic-hole defect detection and validation.</li>
+                <li>Improved robustness for small features and reflections.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Development</h4>
+              <p class="muted"><strong>Language:</strong> Python</p>
+              <p class="muted"><strong>Libraries:</strong> OpenCV, PyTorch</p>
+              <h4>End Result</h4>
+              <ul class="clean-list">
+                <li>High-precision mic-hole inspection ready for deployment.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="acc-actions">
+            <a class="btn-sm" href="https://github.com/drsaqibbhatti/AOI-System-for-iPhone-MIC-Hole-Inspection-cf" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;background:#2E2D2D;"><i class="devicon-github-original" style="font-size:16px;"></i> View GitHub Code</a>
+            <a class="btn-sm" href="projects/iphone-mic-hole-inspection.html" style="background:#3E5C3E;">View Project Details</a>
+          </div>
+        </details>
+
+
+
+        <details class="acc card">
+          <summary>
+            <span class="acc-title">Sebang EV Battery Inspection System with AI- Company B
+              <br/><small style="font-size:12px;color:var(--muted);font-weight:400;">U-Net segmentation · Weld measurement</small>
+            </span>
+            <span class="acc-tag">View</span>
+          </summary>
+          <p class="muted">EV battery welding inspection: pinhole/spatter detection and weld size measurement.</p>
+          <div class="acc-grid">
+            <div>
+              <h4>Role / Tasks</h4>
+              <ul class="clean-list">
+                <li>Developed U-Net based segmentation for welding defect detection.</li>
+                <li>Implemented measurement for weld size and defect severity.</li>
+                <li>Optimized for consistent industrial performance.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Development</h4>
+              <p class="muted"><strong>Language:</strong> Python</p>
+              <p class="muted"><strong>Libraries:</strong> PyTorch, U-Net, OpenCV</p>
+              <h4>End Result</h4>
+              <ul class="clean-list">
+                <li>Accurate welding defect detection with automated measurement output.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="acc-actions" style="display:flex;gap:12px;">
+            <a class="btn-sm" href="https://github.com/drsaqibbhatti/EV-Battery-Inspection-with-Segmentation-and-Object-Detection" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;background:#2E2D2D;"><i class="devicon-github-original" style="font-size:16px;"></i> View GitHub Code</a>
+            <a class="btn-sm" href="projects/ev-battery-inspection.html" style="background:#3E5C3E;">View Project Details</a>
+          </div>
+        </details>
+
+        <details class="acc card">
+          <summary>
+            <span class="acc-title">Optical Character Recognition (OCR) System for IC Chip Inspection- Company F
+              <br/><small style="font-size:12px;color:var(--muted);font-weight:400;">OCR · Character recognition · Defect detection</small>
+            </span>
+            <span class="acc-tag">View</span>
+          </summary>
+          <p class="muted">Comprehensive optical character recognition (OCR) system for IC chip inspection: character/marking verification, defect detection, and quality control.</p>
+          <div class="acc-grid">
+            <div>
+              <h4>Role / Tasks</h4>
+              <ul class="clean-list">
+                <li>Designed end-to-end OCR pipeline for IC chip marking verification.</li>
+                <li>Integrated character recognition with defect detection for comprehensive quality control.</li>
+                <li>Optimized for high-speed production line with real-time processing.</li>
+                <li>Implemented robust recognition under varying lighting and chip surface conditions.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Development</h4>
+              <p class="muted"><strong>Language:</strong> Python</p>
+              <p class="muted"><strong>Libraries:</strong> PyTorch, OpenCV, TensorFlow, Tesseract OCR</p>
+              <h4>End Result</h4>
+              <ul class="clean-list">
+                <li>High-accuracy character recognition and defect detection system.</li>
+                <li>Real-time performance suitable for production line deployment.</li>
+                <li>Automated quality verification with minimal false positives.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="acc-actions" style="display:flex;gap:12px;">
+            <a class="btn-sm" href="https://github.com/drsaqibbhatti/Optical-Recognition-System-for-IC-Chip-Inspection" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;background:#2E2D2D;"><i class="devicon-github-original" style="font-size:16px;"></i> View GitHub Code</a>
+            <a class="btn-sm" href="projects/ic-chip-ocr.html" style="background:#3E5C3E;">View Project Details</a>
+          </div>
+        </details>
+
+        <details class="acc card">
+          <summary>
+            <span class="acc-title">Camera Module & Power Button Gap Inspection- Company C
+              <br/><small style="font-size:12px;color:var(--muted);font-weight:400;">Geometric inspection · Measurement</small>
+            </span>
+            <span class="acc-tag">View</span>
+          </summary>
+          <p class="muted">Vision-based inspection system for gap measurement/verification in assembled components.</p>
+          <div class="acc-grid">
+            <div>
+              <h4>Role / Tasks</h4>
+              <ul class="clean-list">
+                <li>Designed measurement pipeline for camera module and power button gap.</li>
+                <li>Improved precision and robustness across variations.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Development</h4>
+              <p class="muted"><strong>Language:</strong> Python</p>
+              <p class="muted"><strong>Libraries:</strong> OpenCV, PyTorch</p>
+              <h4>End Result</h4>
+              <ul class="clean-list">
+                <li>Stable, accurate gap inspection suitable for production QA.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="acc-actions">
+            <a class="btn-sm" href="https://github.com/drsaqibbhatti/camera-button-gap-inspection" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;background:#2E2D2D;"><i class="devicon-github-original" style="font-size:16px;"></i> View GitHub Code</a>
+            <a class="btn-sm" href="projects/gap-inspection.html" style="background:#3E5C3E;">View Project Details</a>
+          </div>
+        </details>
+
+
+
+        <details class="acc card">
+          <summary>
+            <span class="acc-title">Power Line Galloping Detection System- Company E
+              <br/><small style="font-size:12px;color:var(--muted);font-weight:400;">Video monitoring · Alerts</small>
+            </span>
+            <span class="acc-tag">View</span>
+          </summary>
+          <p class="muted">Video-based monitoring of abnormal oscillations to prevent power line failures.</p>
+          <div class="acc-grid">
+            <div>
+              <h4>Role / Tasks</h4>
+              <ul class="clean-list">
+                <li>Built detection using motion/time-series analysis.</li>
+                <li>Integrated alert mechanisms for real-time monitoring.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Development</h4>
+              <p class="muted"><strong>Language:</strong> Python</p>
+              <p class="muted"><strong>Libraries:</strong> OpenCV, PyTorch, NumPy</p>
+              <h4>End Result</h4>
+              <ul class="clean-list">
+                <li>Reliable real-time detection of galloping events.</li>
+                <li>Improved grid stability via proactive maintenance decisions.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="acc-actions" style="display:flex;gap:12px;">
+            <a class="btn-sm" href="https://github.com/drsaqibbhatti/power-line-galloping-detection-system" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;background:#2E2D2D;"><i class="devicon-github-original" style="font-size:16px;"></i> View GitHub Code</a>
+            <a class="btn-sm" href="projects/power-line-galloping.html" style="background:#3E5C3E;">View Project Details</a>
+          </div>
+        </details>
+
+        <details class="acc card">
+          <summary>
+            <span class="acc-title">Transmission Tower Equipment Defect Detection- Company E
+              <br/><small style="font-size:12px;color:var(--muted);font-weight:400;">Detection + segmentation · Field robustness</small>
+            </span>
+            <span class="acc-tag">View</span>
+          </summary>
+          <p class="muted">Inspection system for tower defects (cracks, corrosion, loose components, surface damage).</p>
+          <div class="acc-grid">
+            <div>
+              <h4>Role / Tasks</h4>
+              <ul class="clean-list">
+                <li>Computer vision pipeline to detect and classify defects from images.</li>
+                <li>Deep learning models (object detection + segmentation) for localization.</li>
+                <li>Data augmentation for lighting/weather robustness.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Development</h4>
+              <p class="muted"><strong>Language:</strong> Python</p>
+              <p class="muted"><strong>Libraries:</strong> PyTorch, customized YOLO, OpenCV</p>
+              <h4>End Result</h4>
+              <ul class="clean-list">
+                <li>High-accuracy real-time defect detection across multiple failure modes.</li>
+                <li>Improved maintenance scheduling and safety through early detection.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="acc-actions" style="display:flex;gap:12px;">
+            <a class="btn-sm" href="https://github.com/drsaqibbhatti/Tower-Equipment-Detection" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;background:#2E2D2D;"><i class="devicon-github-original" style="font-size:16px;"></i> View GitHub Code</a>
+            <a class="btn-sm" href="projects/tower-equipment-detection.html" style="background:#3E5C3E;">View Project Details</a>
+          </div>
+        </details>
+
+      </div>
+
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills" class="section">
+      <div class="section-head">
+        <h2 data-i18n="Skills">Skills</h2>
+        <p data-i18n="skills-description">Tooling and frameworks used across industrial inspection and deep learning systems.</p>
+      </div>
+
+      <div class="grid3">
+        <article class="card">
+          <h3 data-i18n="Programming">Programming</h3>
+          <p class="muted"><strong data-i18n="Languages:">Languages:</strong></p>
+          <div style="display:flex;gap:16px;align-items:center;margin-top:10px;flex-wrap:wrap;">
+            <span style="display:flex;align-items:center;gap:6px;"><i class="devicon-python-plain colored" style="font-size:28px;"></i> Python</span>
+            <span style="display:flex;align-items:center;gap:6px;"><i class="devicon-r-plain colored" style="font-size:28px;"></i> R</span>
+            <span style="display:flex;align-items:center;gap:6px;"><i class="devicon-matlab-plain colored" style="font-size:28px;"></i> MATLAB</span>
+            <span style="display:flex;align-items:center;gap:6px;"><i class="devicon-c-plain colored" style="font-size:28px;"></i> C</span>
+            <span style="display:flex;align-items:center;gap:6px;"><i class="devicon-cplusplus-plain colored" style="font-size:28px;"></i> C++</span>
+            <span style="display:flex;align-items:center;gap:6px;"><i class="devicon-csharp-plain colored" style="font-size:28px;"></i> C#</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3 data-i18n="Libraries">Libraries</h3>
+          <div style="display:flex;gap:16px;align-items:center;margin-top:10px;flex-wrap:wrap;">
+            <span style="display:flex;align-items:center;gap:6px;"><i class="devicon-keras-plain colored" style="font-size:28px;"></i> Keras</span>
+            <span style="display:flex;align-items:center;gap:6px;"><i class="devicon-opencv-plain colored" style="font-size:28px;"></i> OpenCV</span>
+            <span style="display:flex;align-items:center;gap:6px;"><i class="devicon-tensorflow-original colored" style="font-size:28px;"></i> TensorFlow</span>
+            <span style="display:flex;align-items:center;gap:6px;"><i class="devicon-pytorch-original colored" style="font-size:28px;"></i> PyTorch</span>
+            <span style="display:flex;align-items:center;gap:6px;"><i class="devicon-numpy-plain colored" style="font-size:28px;"></i> NumPy</span>
+            <span style="display:flex;align-items:center;gap:6px;"><i class="devicon-pandas-plain colored" style="font-size:28px;"></i> Pandas</span>
+            <span style="display:flex;align-items:center;gap:6px;"><i class="devicon-matplotlib-plain colored" style="font-size:28px;"></i> Matplotlib</span>
+            <span style="display:flex;align-items:center;gap:6px;"><i class="devicon-scikitlearn-plain colored" style="font-size:28px;"></i> Scikit-learn</span>
+            <span style="display:flex;align-items:center;gap:6px;"><span style="font-size:24px;">📊</span> XGBoost</span>
+            <span style="display:flex;align-items:center;gap:6px;"><span style="font-size:24px;">🔬</span> SciPy</span>
+            <span style="display:flex;align-items:center;gap:6px;"><span style="font-size:24px;">📈</span> Seaborn</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3 data-i18n="Frameworks / Models">Frameworks / Models</h3>
+          <div style="display:flex;flex-direction:column;gap:10px;margin-top:10px;">
+            <div>
+              <p class="muted" style="margin:0 0 8px 0;"><strong>Detection:</strong></p>
+              <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+                <span style="display:flex;align-items:center;gap:6px;"><span style="font-size:20px;">🎯</span> customized YOLO</span>
+                <span style="display:flex;align-items:center;gap:6px;"><span style="font-size:20px;">🔍</span> Fast R-CNN</span>
+                <span style="display:flex;align-items:center;gap:6px;"><span style="font-size:20px;">👁️</span> Detectron2</span>
+              </div>
+            </div>
+            <div>
+              <p class="muted" style="margin:0 0 8px 0;"><strong>Segmentation:</strong></p>
+              <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+                <span style="display:flex;align-items:center;gap:6px;"><span style="font-size:20px;">🧩</span> U-Net</span>
+                <span style="display:flex;align-items:center;gap:6px;"><span style="font-size:20px;">✂️</span> SegNExt</span>
+              </div>
+            </div>
+            <div>
+              <p class="muted" style="margin:0 0 8px 0;"><strong>Neural Networks:</strong></p>
+              <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+                <span style="display:flex;align-items:center;gap:6px;"><span style="font-size:20px;">🧠</span> CNN</span>
+                <span style="display:flex;align-items:center;gap:6px;"><span style="font-size:20px;">🕸️</span> DNN</span>
+                <span style="display:flex;align-items:center;gap:6px;"><span style="font-size:20px;">🔄</span> RNN</span>
+                <span style="display:flex;align-items:center;gap:6px;"><span style="font-size:20px;">🎨</span> GAN</span>
+              </div>
+            </div>
+            <div>
+              <p class="muted" style="margin:0 0 8px 0;"><strong>Architectures:</strong></p>
+              <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+                <span style="display:flex;align-items:center;gap:6px;"><span style="font-size:20px;">📱</span> MobileNet</span>
+                <span style="display:flex;align-items:center;gap:6px;"><span style="font-size:20px;">🚀</span> NFNet</span>
+                <span style="display:flex;align-items:center;gap:6px;"><span style="font-size:20px;">🏗️</span> VGG</span>
+                <span style="display:flex;align-items:center;gap:6px;"><span style="font-size:20px;">📝</span> BERT</span>
+              </div>
+            </div>
+            <div>
+              <p class="muted" style="margin:0 0 8px 0;"><strong>Platforms:</strong></p>
+              <div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
+                <span style="display:flex;align-items:center;gap:6px;"><span style="font-size:20px;">🤗</span> Hugging Face</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3 data-i18n="Hardware">Hardware</h3>
+          <div style="display:flex;gap:16px;align-items:center;margin-top:10px;flex-wrap:wrap;">
+            <span style="display:flex;align-items:center;gap:6px;"><span style="font-size:24px;">⚡</span> NVIDIA GPU</span>
+            <span style="display:flex;align-items:center;gap:6px;"><i class="devicon-jetpackcompose-plain colored" style="font-size:28px;"></i> Jetson TX2</span>
+            <span style="display:flex;align-items:center;gap:6px;"><i class="devicon-raspberrypi-plain colored" style="font-size:28px;"></i> Raspberry Pi</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3 data-i18n="Software">Software</h3>
+          <div style="display:flex;gap:16px;align-items:center;margin-top:10px;flex-wrap:wrap;">
+            <span style="display:flex;align-items:center;gap:6px;"><i class="devicon-vscode-plain colored" style="font-size:28px;"></i> VS Code</span>
+            <span style="display:flex;align-items:center;gap:6px;"><i class="devicon-docker-plain colored" style="font-size:28px;"></i> Docker</span>
+            <span style="display:flex;align-items:center;gap:6px;"><i class="devicon-jupyter-plain colored" style="font-size:28px;"></i> Jupyter</span>
+            <span style="display:flex;align-items:center;gap:6px;"><i class="devicon-matlab-plain colored" style="font-size:28px;"></i> MATLAB</span>
+            <span style="display:flex;align-items:center;gap:6px;"><i class="devicon-anaconda-plain colored" style="font-size:28px;"></i> Anaconda</span>
+            <span style="display:flex;align-items:center;gap:6px;"><i class="devicon-pycharm-plain colored" style="font-size:28px;"></i> PyCharm</span>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3 data-i18n="Specialties">Specialties</h3>
+          <div style="display:flex;gap:12px;align-items:center;margin-top:10px;flex-wrap:wrap;">
+            <span style="display:flex;align-items:center;gap:6px;"><span style="font-size:20px;">👁️</span> AOI</span>
+            <span style="display:flex;align-items:center;gap:6px;"><span style="font-size:20px;">🎯</span> Defect Detection</span>
+            <span style="display:flex;align-items:center;gap:6px;"><span style="font-size:20px;">✂️</span> Segmentation</span>
+            <span style="display:flex;align-items:center;gap:6px;"><span style="font-size:20px;">🚨</span> Anomaly Detection</span>
+            <span style="display:flex;align-items:center;gap:6px;"><span style="font-size:20px;">⚡</span> Real-time Optimization</span>
+            <span style="display:flex;align-items:center;gap:6px;"><span style="font-size:20px;">🏭</span> Industrial Deployment</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section id="publications" class="section">
+      <div class="section-head">
+        <h2 data-i18n="Publications">Publications</h2>
+        <p data-i18n="pub-description">Peer-reviewed journals, conferences, and book chapters (grouped).</p>
+      </div>
+
+      <div class="grid2">
+        <article class="card">
+          <h3 data-i18n="Recent Journal Highlights">Recent Journal Highlights</h3>
+          <ul class="clean-list muted">
+            <li>2026: Channel-aware clustered federated learning for wireless networks</li>
+            <li>2025: Explainable clustered federated learning for solar energy forecasting</li>
+            <li>2025: Shapley-based adaptive weighting for collaborative learning</li>
+            <li>2024: IoT healthcare with federated learning + VAE</li>
+            <li>2023: FedCLS aggregation method</li>
+          </ul>
+          <p class="muted" style="margin-top:10px;" data-i18n="Full lists below.">Full lists below.</p>
+        </article>
+
+        <article class="card">
+          <h3 data-i18n="Conference & Book">Conference & Book</h3>
+          <ul class="clean-list muted">
+            <li>ICUFN 2023- Robust aggregation for heterogeneous federated learning</li>
+            <li>ICAIIC 2023- Performance efficient global training in federated learning</li>
+            <li>ICTC 2022- Communication efficient global training approach</li>
+            <li>Book Chapter (2021)- Impact of AI in cardiovascular disease</li>
+          </ul>
+        </article>
+      </div>
+
+      <div class="stack">
+
+        <details class="acc card">
+          <summary>
+            <span class="acc-title" data-i18n="Journal Publications">Journal Publications</span>
+            <span class="acc-tag" data-i18n="View Full List">View Full List</span>
+          </summary>
+
+          <div class="pub-grid">
+            <div class="pub-col">
+
+              <h4>2026</h4>
+              <ul class="clean-list muted">
+                <li>D. M. S. Bhatti, S. Dongho, Y. Shi and H. Nam, “Channel-Aware Clustering for Robust Wireless Federated Learning under Non-IID Data”, IEEE Op. J. Comm. Soc. 2026.
+                  <details style="margin-top:8px;">
+                    <summary class="pub-link" style="cursor:pointer;display:inline-flex;">View Summary</summary>
+                    <p style="margin:8px 0;font-size:12px;">This deep learning learning framework that improves model accuracy in distributed learning networks by grouping local models based on their channel-state features. This approach overcomes challenges like unreliable connections and non-uniform data, boosting validation accuracy by 22% over standard methods.</p>
+                    <div style="text-align:right;margin-top:8px;">
+                      <a href="https://ieeexplore.ieee.org/document/11397657" class="pub-link" target="_blank">View Article →</a>
+                    </div>
+                  </details>
+                </li>
+              </ul>
+              <h4>2025</h4>
+              <ul class="clean-list muted">
+                <li>S. S. Ali, M. Ali, D.M.S. Bhatti, and B. J. Choi, “Explainable Clustered Federated Learning for Solar Energy Forecasting”, Energies, 2025.  
+                  <details style="margin-top:8px;">
+                    <summary class="pub-link" style="cursor:pointer;display:inline-flex;">View Summary</summary>
+                    <p style="margin:8px 0;font-size:12px;">A deep learning approach that combines Clustered Learning with Explainable AI (XAI) to quantify feature contributions. Those XAI insights are used to weight clustering and model aggregation, making updates more transparent and improving training performance.</p>
+                    <div style="text-align:right;margin-top:8px;">
+                      <a href="https://www.mdpi.com/1996-1073/18/9/2380" class="pub-link" target="_blank">View Article →</a>
+                    </div>
+                  </details>
+                </li>
+
+
+                <li>D.M.S. Bhatti, M. Ali, J. Yoon and B. J. Choi, “Efficient Collaborative Learning in the Industrial IoT Using Federated Learning and Adaptive Weighting Based on Shapley Values”, Sensors, 2025.
+                  <details style="margin-top:8px;">
+                    <summary class="pub-link" style="cursor:pointer;display:inline-flex;">View Summary</summary>
+                    <p style="margin:8px 0;font-size:12px;">This work introduces a Shapley value-based adaptive weighting mechanism for deep learning in Industrial settings. By quantifying each local learning model's contribution to the global model, the method enhances learning efficiency and robustness against data heterogeneity and unreliable local deep learning models.</p>
+                    <div style="text-align:right;margin-top:8px;">
+                      <a href="https://www.mdpi.com/1424-8220/25/3/969" class="pub-link" target="_blank">View Article →</a>
+                    </div>
+                  </details>
+                </li>
+                
+                <li>S. S. Ali, M. Ali, D.M.S. Bhatti, and B. J. Choi, “dy-TACFL: Dynamic Temporal Adaptive Clustered Federated Learning for Heterogeneous Clients”, Electronics, 2025.  
+                  <details style="margin-top:8px;">
+                    <summary class="pub-link" style="cursor:pointer;display:inline-flex;">View Summary</summary>
+                    <p style="margin:8px 0;font-size:12px;">This paper presents a dynamic temporal adaptive clustered deep learning framework designed to handle local learning model's heterogeneity. By dynamically adjusting clustering and aggregation based on temporal data patterns, the proposed method improves model performance and convergence speed in diverse environments.</p>
+                    <div style="text-align:right;margin-top:8px;">
+                      <a href="https://www.mdpi.com/2079-9292/14/1/152" class="pub-link" target="_blank">View Article →</a>
+                    </div>
+                  </details>  
+                </li>
+
+                <li>D. M. S. Bhatti, H. Kim, Y. Shi and H. Nam, “Layered Aggregation Approach for Communication-Efficient Federated Learning”, IEEE Tran. on Artif. Intell.
+                  <details style="margin-top:8px;">
+                    <summary class="pub-link" style="cursor:pointer;display:inline-flex;">View Summary</summary>
+                    <p style="margin:8px 0;font-size:12px;">This work introduces a layered aggregation method for deep learning that enhances communication efficiency and robustness. By structuring model updates in layers, the approach reduces overhead while maintaining high model performance under heterogeneous environment.</p>
+                    <div style="text-align:right;margin-top:8px;">
+                      <a href="#" class="pub-link" target="_blank">Under Review</a>
+                    </div>
+                  </details>
+                </li>
+                <li>D. M. S. Bhatti, Y. Shi, and H. Nam, “AirWeight-FL: Radio-Aware Aggregation for Wireless Federated Learning”, IEEE Op. J. Sig. Proc.
+                  <details style="margin-top:8px;">
+                    <summary class="pub-link" style="cursor:pointer;display:inline-flex;">View Summary</summary>
+                    <p style="margin:8px 0;font-size:12px;">This paper explores the integration of wireless environmental factors into deep learning to improve model performance. By adapting learning strategies based on channel conditions, the approach enhances convergence speed and accuracy in wireless networks.</p>
+                    <div style="text-align:right;margin-top:8px;">
+                      <a href="#" class="pub-link" target="_blank">Under Review</a>
+                    </div>
+                  </details>
+                </li>
+                <li>D. M. S. Bhatti, M. Haris, and H. Nam, “Tackling Privacy Concerns in imperfect communication-driven Federated Learning”, IEEE O. J. Comp. Soc.
+                  <details style="margin-top:8px;">
+                    <summary class="pub-link" style="cursor:pointer;display:inline-flex;">View Summary</summary>
+                    <p style="margin:8px 0;font-size:12px;">This study addresses privacy challenges in distributed deep learning over imperfect communication channels. The proposed framework incorporates privacy-preserving techniques to safeguard end user's data while ensuring effective model training despite communication constraints.</p>
+                    <div style="text-align:right;margin-top:8px;">
+                      <a href="#" class="pub-link" target="_blank">Under review</a>
+                    </div>
+                  </details>
+                </li>
+              </ul>
+
+              <h4>2024</h4>
+              <ul class="clean-list muted">
+                <li>D.M.S. Bhatti and B. J. Choi, "Enhancing IoT Healthcare with Federated Learning and Variational Autoencoder", Sensors, 2024. 
+                  <details style="margin-top:8px;">
+                    <summary class="pub-link" style="cursor:pointer;display:inline-flex;">View Summary</summary>
+                    <p style="margin:8px 0;font-size:12px;">This study integrates Variational Autoencoders (VAEs) with Deep Learning to enhance IoT systems. The approach addresses data privacy concerns while improving model robustness and accuracy in health monitoring applications.</p>
+                    <div style="text-align:right;margin-top:8px;">
+                      <a href="https://www.mdpi.com/1424-8220/24/11/3632" class="pub-link" target="_blank">View Article →</a>
+                    </div>
+                  </details>
+                </li>
+                <li>M. Haris, D. M. S. Bhatti and H. Nam, “A Fast-Convergent Hyperbolic Tangent PSO Algorithm for UAVs Path Planning”, IEEE Open Journal of Vehicular Technology, 2024.
+                  <details style="margin-top:8px;">
+                    <summary class="pub-link" style="cursor:pointer;display:inline-flex;">View Summary</summary>
+                    <p style="margin:8px 0;font-size:12px;">This paper introduces a hyperbolic tangent-based Particle Swarm Optimization algorithm tailored for robot path planning. The proposed method enhances convergence speed and path efficiency, making it suitable for dynamic environments.</p>
+                    <div style="text-align:right;margin-top:8px;">
+                      <a href="https://ieeexplore.ieee.org/document/10505768" class="pub-link" target="_blank">View Article →</a>
+                    </div>
+                  </details>
+                </li>
+                <li>D. Kumar et al., “Performance Evaluation of ARM-based versus x86-based Processors in High Performance Computing Clusters”, Journal of Independent Studies and Research Computing.
+                  <details style="margin-top:8px;">
+                    <summary class="pub-link" style="cursor:pointer;display:inline-flex;">View Summary</summary>
+                    <p style="margin:8px 0;font-size:12px;">This study compares the performance of ARM-based and x86-based processors in high-performance computing clusters. The evaluation focuses on metrics such as computational speed, energy efficiency, and scalability to determine the suitability of each architecture for various applications.</p>
+                    <div style="text-align:right;margin-top:8px;">
+                      <a href="https://jisrc.szabist.edu.pk/ojs/index.php/jisrc/article/view/58/146" class="pub-link" target="_blank">View Article →</a>
+                    </div>
+                  </details>
+                </li>
+
+              </ul>
+
+              <h4>2023</h4>
+              <ul class="clean-list muted">
+                <li>D. M. S. Bhatti and H. Nam, “FedCLS: An Unbiased Aggregation Method for Federated Learning in a Heterogeneous Environment”, IEEE TNSM, 2023.
+                  <details style="margin-top:8px;">
+                    <summary class="pub-link" style="cursor:pointer;display:inline-flex;">View Summary</summary>
+                    <p style="margin:8px 0;font-size:12px;">This paper presentsa novel distributed deep learning aggregation method that addresses local learning model heterogeneity. By incorporating model similarity into the aggregation process, FedCLS improves model accuracy and convergence speed in diverse environments.</p>
+                    <div style="text-align:right;margin-top:8px;">
+                      <a href="https://ieeexplore.ieee.org/document/10130085" class="pub-link" target="_blank">View Article →</a>
+                    </div>
+                  </details>
+                </li>
+                <li>M. Ali et al., “Optimization of Spectrum Utilization Efficiency in Cognitive Radio Networks”, IEEE Wireless Communications Letters, 2023.
+                  <details style="margin-top:8px;">
+                    <summary class="pub-link" style="cursor:pointer;display:inline-flex;">View Summary</summary>
+                    <p style="margin:8px 0;font-size:12px;">This study proposes an optimization framework to enhance spectrum utilization efficiency in cognitive radio networks. By leveraging advanced algorithms, the approach improves dynamic spectrum access and reduces interference among users.</p>
+                    <div style="text-align:right;margin-top:8px;">
+                      <a href="https://ieeexplore.ieee.org/document/9984981" class="pub-link" target="_blank">View Article →</a>
+                    </div>
+                  </details>
+                </li>
+              </ul>
+
+              <h4>2022</h4>
+              <ul class="clean-list muted">
+                <li>D. M. S. Bhatti et al., “Detection and Spatial Correlation Analysis of Infectious Diseases Using WBAN Under Imperfect Wireless Channel”, Big Data, 2022.
+                  <details style="margin-top:8px;">
+                    <summary class="pub-link" style="cursor:pointer;display:inline-flex;">View Summary</summary>
+                    <p style="margin:8px 0;font-size:12px;">This paper explores the use of Body Area Networks for detecting infectious diseases, focusing on spatial correlation analysis under imperfect wireless channel conditions. The study highlights the challenges and solutions for reliable health monitoring in such environments.</p>
+                    <div style="text-align:right;margin-top:8px;">
+                      <a href="https://pubmed.ncbi.nlm.nih.gov/34788074/" class="pub-link" target="_blank">View Article →</a>
+                    </div>
+                  </details>
+                </li>
+              </ul>
+
+              <h4>2021</h4>
+              <ul class="clean-list muted">
+                <li>Y. Rehman et al., “Detection of Small Size Traffic Signs Using Regressive Anchor Box Selection and DBL Layer Tweaking in customized YOLO”, Applied Sciences, 2021.
+                  <details style="margin-top:8px;">
+                    <summary class="pub-link" style="cursor:pointer;display:inline-flex;">View Summary</summary>
+                    <p style="margin:8px 0;font-size:12px;">This study enhances the YOLO object detection framework to improve the detection of small-sized traffic signs. By implementing architectural modifications and training strategies, the approach achieves higher accuracy and reliability in real-world traffic scenarios.</p>
+                    <div style="text-align:right;margin-top:8px;">
+                      <a href="https://www.mdpi.com/2076-3417/11/23/11555" class="pub-link" target="_blank">View Article →</a>
+                    </div>
+                  </details>
+                </li>
+                <li>D. M. S. Bhatti et al., “Machine learning based Cluster Formation in Vehicular Communication”, Telecommunication Systems, 2021.
+                  <details style="margin-top:8px;">
+                    <summary class="pub-link" style="cursor:pointer;display:inline-flex;">View Summary</summary>
+                    <p style="margin:8px 0;font-size:12px;">This paper presents a machine learning-based approach for cluster formation in robotic networks. The proposed method enhances network efficiency and reliability by optimizing cluster structures based on robot mobility patterns and communication requirements.</p>
+                    <div style="text-align:right;margin-top:8px;">
+                      <a href="https://link.springer.com/article/10.1007/s11235-021-00798-7" class="pub-link" target="_blank">View Article →</a>
+                    </div>
+                  </details>
+                </li>
+              </ul>
+            </div>
+
+            <div class="pub-col">
+              <h4>2020</h4>
+              <ul class="clean-list muted">
+                <li>D.M.S. Bhatti et al., “Clustering Formation in Cognitive Radio Networks Using Machine Learning”, AEU - International Journal of Electronics and Communications, 2020.
+                  <details style="margin-top:8px;">
+                    <summary class="pub-link" style="cursor:pointer;display:inline-flex;">View Summary</summary>
+                    <p style="margin:8px 0;font-size:12px;">This study introduces a machine learning-based clustering formation technique for cognitive networks. The approach enhances spectrum utilization and network performance by dynamically grouping users based on their communication patterns and channel conditions.</p>
+                    <div style="text-align:right;margin-top:8px;">
+                      <a href="https://www.sciencedirect.com/science/article/abs/pii/S1434841119313809" class="pub-link" target="_blank">View Article →</a>
+                    </div>
+                  </details>
+                </li>
+              </ul>
+
+              <h4>2019</h4>
+              <ul class="clean-list muted">
+                <li>S. Ahmed, D.M.S. Bhatti and S. Kim, “Complexity Reduced Soft MIMO Detection Using Single Tree Search”, IJSAEM, 2019.
+                  <details style="margin-top:8px;">
+                    <summary class="pub-link" style="cursor:pointer;display:inline-flex;">View Summary</summary>
+                    <p style="margin:8px 0;font-size:12px;">This paper proposes a complexity-reduced soft MIMO detection algorithm utilizing a single tree search approach. The method aims to enhance detection performance while minimizing computational overhead, making it suitable for real-time learning systems.</p>
+                    <div style="text-align:right;margin-top:8px;">
+                      <a href="https://link.springer.com/article/10.1007/s13198-019-00836-3" class="pub-link" target="_blank">View Article →</a>
+                    </div>
+                  </details>
+                </li>
+                <li>Z. U. Bhutto et al., “Efficient Method for SBI Estimation in Iterative Coded MIMO Systems”, IJCSNS, 2019.
+                  <details style="margin-top:8px;">
+                    <summary class="pub-link" style="cursor:pointer;display:inline-flex;">View Summary</summary>
+                    <p style="margin:8px 0;font-size:12px;">This study presents an efficient method for Soft Bit Information estimation in iterative coded MIMO systems. The proposed technique improves decoding accuracy and reduces computational complexity, enhancing overall system performance.</p>
+                    <div style="text-align:right;margin-top:8px;">
+                      <a href="http://paper.ijcsns.org/07_book/201906/20190618.pdf" class="pub-link" target="_blank">View Article →</a>
+                    </div>
+                  </details>
+                </li>
+              </ul>
+
+
+              <h4>2018</h4>
+              <ul class="clean-list muted">
+                <li>S. Ahmed, N. A. Kaimkhani, D.M.S. Bhatti, M. Sahar and K. Ali, “Virtual General Physician System using Artificial Intelligence”,Broad Research in Artificial Intelligence and Neuroscience (BRAIN) 2018.
+                  <details style="margin-top:8px;">
+                    <summary class="pub-link" style="cursor:pointer;display:inline-flex;">View Summary</summary>
+                    <p style="margin:8px 0;font-size:12px;">This paper presents a Virtual General Physician System that leverages artificial intelligence to provide preliminary medical diagnoses and health advice. The system utilizes machine learning algorithms to analyze patient symptoms and medical history, aiming to enhance accessibility to healthcare services.</p>
+                    <div style="text-align:right;margin-top:8px;">
+                      <a href="https://www.edusoft.ro/brain/index.php/brain/article/view/872" class="pub-link" target="_blank">View Article →</a>
+                    </div>
+                  </details>
+                </li>
+
+                <li> S. Ahmed, N. A. Kaimkhani, D.M.S. Bhatti, M. Zubair, H. B. Liaquat and A. Khan, “Surface Detection in Automobile using Sensors”,IJCSNS 2018.
+                  <details style="margin-top:8px;">
+                    <summary class="pub-link" style="cursor:pointer;display:inline-flex;">View Summary</summary>
+                    <p style="margin:8px 0;font-size:12px;">This study explores the use of sensors for surface detection in automobiles, aiming to enhance vehicle safety and performance. The proposed system utilizes various sensor technologies to monitor road conditions and vehicle dynamics, providing real-time feedback for improved driving experiences.</p>
+                    <div style="text-align:right;margin-top:8px;">
+                      <a href="http://paper.ijcsns.org/07_book/201809/20180918.pdf" class="pub-link" target="_blank">View Article →</a>
+                    </div>
+                  </details>
+                </li>
+
+                <li>S. B. H. Zaidi, D.M.S. Bhatti and Ihsan-Ullah, “Combinatorial Auctions for Energy Storage Sharing Amongst the Households”, Journal of Energy Storage 2018.
+                  <details style="margin-top:8px;">
+                    <summary class="pub-link" style="cursor:pointer;display:inline-flex;">View Summary</summary>
+                    <p style="margin:8px 0;font-size:12px;">This paper investigates the application of combinatorial auctions for energy storage sharing among households. The proposed auction mechanism aims to optimize the allocation of energy storage resources, promoting efficient energy usage and cost savings for participating households.</p>
+                    <div style="text-align:right;margin-top:8px;">
+                      <a href="https://www.sciencedirect.com/science/article/abs/pii/S2352152X18302007" class="pub-link" target="_blank">View Article →</a>
+                    </div>
+                  </details>
+                </li>
+
+                <li>N. Saeed, H. Nam, M. I. U. Haq and D.M.S. Bhatti, “A survey on Multidimensional Scaling”, ACM Computing Surveys 2018.
+                  <details style="margin-top:8px;">
+                    <summary class="pub-link" style="cursor:pointer;display:inline-flex;">View Summary</summary>
+                    <p style="margin:8px 0;font-size:12px;">This survey paper provides a comprehensive overview of Multidimensional Scaling (MDS) techniques, exploring their applications, methodologies, and challenges. The study highlights the significance of MDS in various fields, including data visualization, machine learning, and network analysis.</p>
+                    <div style="text-align:right;margin-top:8px;">
+                      <a href="https://dl.acm.org/doi/10.1145/3178155" class="pub-link" target="_blank">View Article →</a>
+                    </div>
+                  </details>
+                </li>
+
+                <li> U. U. Rajput, F. Abbas, A. Hussain, D.M.S. Bhatti and A. M. Rajpar, “Privacy Preserving Authentication Approaches in VANET: Existing Challenges and Future Directions”, IJCSNS 2018.
+                  <details style="margin-top:8px;">
+                    <summary class="pub-link" style="cursor:pointer;display:inline-flex;">View Summary</summary>
+                    <p style="margin:8px 0;font-size:12px;">This paper reviews privacy-preserving authentication approaches in Vehicular Ad Hoc Networks, discussing existing challenges and proposing future research directions. The study emphasizes the importance of secure communication protocols to protect user privacy in vehicular networks.</p>
+                    <div style="text-align:right;margin-top:8px;">
+                      <a href="http://paper.ijcsns.org/07_book/201804/20180408.pdf" class="pub-link" target="_blank">View Article →</a>
+                    </div>
+                  </details>
+                </li>
+
+                <li> N. A. Kaim Khani, S. Ahmed, D.M.S. Bhatti, M. Z. Tunio and S. Kim, “Study of MIMO Detection schemes for Emerging Wireless Communications”, IJCSNS 2018.
+                  <details style="margin-top:8px;">
+                    <summary class="pub-link" style="cursor:pointer;display:inline-flex;">View Summary</summary>
+                    <p style="margin:8px 0;font-size:12px;">This study examines various MIMO detection schemes for emerging wireless communication systems. The paper evaluates the performance of different algorithms, highlighting their strengths and weaknesses in terms of complexity, accuracy, and suitability for future wireless technologies.</p>
+                    <div style="text-align:right;margin-top:8px;">
+                      <a href="http://paper.ijcsns.org/07_book/201803/20180319.pdf" class="pub-link" target="_blank">View Article →</a>
+                    </div>
+                  </details>
+                </li>
+
+                <li> D.M.S. Bhatti, Saleem Ahmed, N. Saeed and B. Shaikh, “Efficient Error Detection in Soft Data Fusion for Cooperative Spectrum Sensing”, AEU International Journal of Electronics and Communication 2018.
+                  <details style="margin-top:8px;">
+                    <summary class="pub-link" style="cursor:pointer;display:inline-flex;">View Summary</summary>
+                    <p style="margin:8px 0;font-size:12px;">This paper proposes an efficient error detection method for soft data fusion in cooperative spectrum sensing. The approach enhances the reliability of spectrum sensing by identifying and mitigating errors in the fusion process, leading to improved detection performance in cognitive radio networks.</p>
+                    <div style="text-align:right;margin-top:8px;">
+                      <a href="https://www.sciencedirect.com/science/article/abs/pii/S1434841117319672" class="pub-link" target="_blank">View Article →</a>
+                    </div>
+                  </details>
+                </li>
+              </ul>
+
+
+
+              <h4>2017</h4>
+              <ul class="clean-list muted">
+                <li>D.M.S. Bhatti and H. Nam, “Spatial Correlation based Analysis of Soft Combination and User Selection Algorithm for Cooperative Spectrum Sensing”, IET Communications 2017.
+                  <details style="margin-top:8px;">
+                    <summary class="pub-link" style="cursor:pointer;display:inline-flex;">View Summary</summary>
+                    <p style="margin:8px 0;font-size:12px;">This paper presents a spatial correlation-based analysis of soft combination techniques and user selection algorithms for cooperative spectrum sensing. The study aims to enhance detection performance by leveraging spatial correlation among users in cognitive radio networks.</p>
+                    <div style="text-align:right;margin-top:8px;">
+                      <a href="https://digital-library.theiet.org/doi/10.1049/iet-com.2016.0373" class="pub-link" target="_blank">View Article →</a>
+                    </div>
+                  </details>
+                </li>
+
+                <li>
+                  F. C. K. Ngayahala, S. Ahmed, D. M. S. Bhatti, N. Saeed, M. Rashid and N. A. Kaimkhani, “Low-Complexity SIC-MMSE for Joint Multiple-input Multiple-output Detection”, Springer Journal of Communications Technology and Electronics 2017.
+                  <details style="margin-top:8px;">
+                    <summary class="pub-link" style="cursor:pointer;display:inline-flex;">View Summary</summary>
+                    <p style="margin:8px 0;font-size:12px;">This study introduces a low-complexity Successive Interference Cancellation Minimum Mean Square Error (SIC-MMSE) algorithm for joint MIMO detection. The proposed method aims to improve detection accuracy while reducing computational complexity, making it suitable for real-time wireless communication systems.</p>
+                    <div style="text-align:right;margin-top:8px;">
+                      <a href="https://link.springer.com/article/10.1134/S1064226917110146#auth-1" class="pub-link" target="_blank">View Article →</a>
+                    </div>
+                  </details>
+                </li>
+
+                <li> D.M.S. Bhatti, N. Saeed and H. Nam, “Fuzzy C-means Clustering and Energy Efficient Cluster Head Selection for Cooperative Sensor Network”, Sensors 2016.
+                  <details style="margin-top:8px;">
+                    <summary class="pub-link" style="cursor:pointer;display:inline-flex;">View Summary</summary>
+                    <p style="margin:8px 0;font-size:12px;">This paper proposes a fuzzy C-means clustering approach combined with an energy-efficient cluster head selection algorithm for cooperative sensor networks. The method aims to enhance network longevity and data transmission efficiency by optimizing cluster formation and head selection processes.</p>
+                    <div style="text-align:right;margin-top:8px;">
+                      <a href="https://www.mdpi.com/1424-8220/16/9/1459" class="pub-link" target="_blank">View Article →</a>
+                    </div>
+                  </details>
+                </li>
+              </ul>
+
+              <h4>2016</h4>
+              <ul class="clean-list muted">
+                <li> N. Saeed. M. I. U Haq and D. M. S. Bhatti, “Efficient Localization Algorithm for Wireless Sensor Networks Using Levenberg-Marquardt Refinement”, Ad hoc & Sensor Wireless Networks 2016.
+                  <details style="margin-top:8px;">
+                    <summary class="pub-link" style="cursor:pointer;display:inline-flex;">View Summary</summary>
+                    <p style="margin:8px 0;font-size:12px;">This paper presents an efficient localization algorithm for wireless sensor networks that utilizes Levenberg-Marquardt refinement. The proposed method aims to improve localization accuracy while minimizing computational overhead, making it suitable for resource-constrained sensor networks.</p>
+                    <div style="text-align:right;margin-top:8px;">
+                      <a href="https://www.oldcitypublishing.com/journals/ahswn-home/ahswn-issue-contents/ahswn-volume-34-number-1-4-2016/ahswn-34-1-p-245-256/" class="pub-link" target="_blank">View Article →</a>
+                    </div>
+                  </details>
+                </li>
+              </ul>
+              </p>
+            </div>
+          </div>
+        </details>
+
+        <details class="acc card">
+          <summary>
+            <span class="acc-title" data-i18n="Conference Proceedings">Conference Proceedings</span>
+            <span class="acc-tag" data-i18n="View Full List">View Full List</span>
+          </summary>
+
+          <h4>2023</h4>
+          <ul class="clean-list muted">
+            <li>D.M.S. Bhatti and H. Nam, “A Robust Aggregation Approach for Heterogeneous Federated Learning”, ICUFN 2023, Paris, France.</li>
+            <li>D.M.S. Bhatti and H. Nam, “A performance Efficient Approach of Global Training in Federated Learning”, ICAIIC 2023, Bali, Indonesia.</li>
+          </ul>
+
+          <h4>2022</h4>
+          <ul class="clean-list muted">
+            <li>D.M.S. Bhatti, M. Haris and H. Nam, “A Communication Efficient Approach of Global Training in Federated Learning,” ICTC 2022, Jeju, Korea.</li>
+            <li>M. Haris, D.M.S. Bhatti and H. Nam, “Improved PSO algorithm …”, ICTC 2022, Jeju, Korea.</li>
+          </ul>
+
+          <h4>2018 / 2017 / 2014</h4>
+          <ul class="clean-list muted">
+            <li>D.M.S. Bhatti, S. Ahmed and S. Kim, “Design of Cooperative Spectrum Sensing using MIMO …”, ISITC 2018, Jeonju, Korea.</li>
+            <li>D.M.S. Bhatti et al., “Channel Error Detection …”, ICTC 2018, Jeju, Korea.</li>
+            <li>W. Ahmad et al., “Localization Of VANETs …”, iComet 2018, Sukkur, Pakistan.</li>
+            <li>D.M.S. Bhatti et al., “Fuzzy C-means …”, ICTC 2017, Jeju, Korea.</li>
+            <li>D.M.S. Bhatti and H. Nam, “Correlation Based Soft Combining …”, IEEE VTC Spring 2014, Seoul.</li>
+          </ul>
+        </details>
+
+        <details class="acc card">
+          <summary>
+            <span class="acc-title" data-i18n="Book Chapter">Book Chapter</span>
+            <span class="acc-tag" data-i18n="View Full List">View Full List</span>
+          </summary>
+          <ul class="clean-list muted">
+            <li>M. Khan, S. Ahmed, P. Kumar and D.M.S. Bhatti, “Impact of Artificial Intelligence in Cardiovascular Disease,” Scrivener Publishing, 2021.</li>
+          </ul>
+        </details>
+
+      </div>
+    </section>
+
+    <!-- SERVICE / MEMBERSHIPS / REVIEWING / ACADEMIC PROJECTS / AWARDS -->
+    <section id="service" class="section">
+      <div class="section-head">
+        <h2 data-i18n="Recognition">Recognition</h2>
+        <p data-i18n="recognition-description">Professional memberships, reviewing activity, funded academic projects, and awards.</p>
+      </div>
+
+      <div class="grid2">
+        <article class="card">
+          <h3 data-i18n="Professional Memberships">Professional Memberships</h3>
+          <ul class="clean-list muted">
+            <li data-i18n="Senior Member- IEEE">Senior Member- IEEE</li>
+            <li data-i18n="Professional Engineer- Pakistan Engineering Council (PEC)">Professional Engineer- Pakistan Engineering Council (PEC)</li>
+            <li data-i18n="Global Member- KICS (Korean Institute of Communications and Information Sciences)">Global Member- KICS (Korean Institute of Communications and Information Sciences)</li>
+          </ul>
+        </article>
+
+        <article class="card">
+          <h3 data-i18n="Awards & Honors">Awards & Honors</h3>
+          <ul class="clean-list muted">
+            <li data-i18n="Award for organizing MTSET-2017 (Pakistan).">Award for organizing MTSET-2017 (Pakistan).</li>
+            <li data-i18n="HEC (GoP) Scholarship for MS–PhD study in South Korea.">HEC (GoP) Scholarship for MS–PhD study in South Korea.</li>
+          </ul>
+        </article>
+      </div>
+
+      <details class="acc card">
+        <summary>
+          <span class="acc-title" data-i18n="Reviewer of Journals">Reviewer of Journals</span>
+          <span class="acc-tag" data-i18n="View Full list">View Full list</span>
+        </summary>
+        <ul class="clean-list muted cols">
+          <li>IEEE Transactions on Cybernetics</li>
+          <li>IEEE TETCI</li>
+          <li>IEEE TNSM</li>
+          <li>IEEE TASE</li>
+          <li>IET Signal Processing</li>
+          <li>Electronics Letters</li>
+          <li>Telecommunication Systems</li>
+          <li>IET Communications</li>
+          <li>IEEE Access</li>
+          <li>IET Radar, Sonar & Navigation</li>
+          <li>EURASIP JWCN</li>
+          <li>Wireless Personal Communications</li>
+          <li>Transactions on Emerging Telecommunications Technologies</li>
+          <li>Wireless Communication and Mobile Computing</li>
+          <li>Sensors</li>
+          <li>Mathematics</li>
+          <li>IEEE Systems Journal</li>
+          <li>IEEE Open Journal of the Communications Society</li>
+        </ul>
+      </details>
+
+      <details class="acc card">
+        <summary>
+          <span class="acc-title" data-i18n="Academic Projects">Academic Projects</span>
+          <span class="acc-tag" data-i18n="View Full list">View Full list</span>
+        </summary>
+        <ul class="clean-list muted">
+          <li>Deep Learning based Integrated MEC-HCRAN Model for 6G- funded by NRF (Brain Pool), South Korea.</li>
+          <li>Detection and Decoding in Coded MIMO System for 5G- funded by HEC, GoP.</li>
+          <li>Whole body fatigue evaluation using EMG and heart rate- funded by HEC, GoP.</li>
+          <li>Channel switching method in 5G for cognitive radio- funded by HEC, GoP.</li>
+          <li>Ultra-lightweight wearable devices via virtualization cloud computing- funded by NRF, South Korea.</li>
+          <li>Efficient coexistence of devices in ISM band- funded by Ministry of Science, Education and Technology, South Korea.</li>
+        </ul>
+      </details>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <div class="section-head">
+        <h2>Contact</h2>
+        <p>Let’s connect.</p>
+      </div>
+
+      <div class="card contact">
+        <a class="btn" href="mailto:saqibbhatti128@gmail.com">Email</a>
+        <a class="ghost" href="https://github.com/drsaqibbhatti" target="_blank" rel="noreferrer">GitHub</a>
+        <a class="ghost" href="https://www.linkedin.com/in/dr-saqib-bhatti-21433b18/" target="_blank" rel="noreferrer">LinkedIn</a>
+
+        <!-- Phone (optional): consider removing until you are ready to publish -->
+        <a class="ghost" href="tel:+13237233653">📞 Call (US)</a>
+        <a class="ghost" href="tel:+821049971260">📞 Call (KR)</a>
+
+        <details class="more">
+          <summary class="ghost">More contact</summary>
+          <div class="more-box">
+            <p class="muted" style="margin:0 0 10px;">
+              <strong>Emails:</strong><br/>
+              <a class="link" href="mailto:saqibbhatti128@gmail.com">saqibbhatti128@gmail.com</a><br/>
+              <a class="link" href="mailto:saqib@hyvision.co.kr">saqib@hyvision.co.kr</a><br/>
+              <a class="link" href="mailto:saqib@hanyang.ac.kr">saqib@hanyang.ac.kr</a>
+            </p>
+            <p class="muted" style="margin:0;">
+              <strong>Phones:</strong><br/>
+              <span>+82-10-4997-1260</span><br/>
+              <span>+1-323-723-3653</span>
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>© <span id="y"></span> Dr. DM. Saqib Bhatti</p>
+    </footer>
+  </main>
+  <script>
+    document.querySelectorAll("details.acc summary a").forEach(a => {
+      a.addEventListener("click", (e) => e.stopPropagation());
+    });
+
+    // Theme System with Time-based Auto-switching
+    function setTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('theme', theme);
+      updateThemeButtons(theme);
+    }
+
+    function updateThemeButtons(theme) {
+      const lightBtn = document.getElementById('lightBtn');
+      const darkBtn = document.getElementById('darkBtn');
+      
+      if (theme === 'light') {
+        lightBtn.classList.add('active');
+        darkBtn.classList.remove('active');
+      } else {
+        darkBtn.classList.add('active');
+        lightBtn.classList.remove('active');
+      }
+    }
+
+    function getAutoTheme() {
+      const hour = new Date().getHours();
+      // Light mode: 6 AM to 6 PM (6-18)
+      // Dark mode: 6 PM to 6 AM (18-24, 0-6)
+      return (hour >= 6 && hour < 18) ? 'light' : 'dark';
+    }
+
+    // Initialize theme on page load
+    (function initTheme() {
+      const savedTheme = localStorage.getItem('theme');
+      const theme = savedTheme || getAutoTheme();
+      setTheme(theme);
+    })();
+
+    // Toggle details text from "View Full List" to "Hide List"
+    document.querySelectorAll('details').forEach(details => {
+      const summary = details.querySelector('summary');
+      const tag = summary.querySelector('.acc-tag');
+      
+      if (tag && tag.textContent.includes('View')) {
+        const originalText = tag.textContent;
+        const hideText = originalText.replace('View Full List', 'Hide List').replace('View', 'Hide');
+        
+        details.addEventListener('toggle', () => {
+          tag.textContent = details.open ? hideText : originalText;
+        });
+      }
+    });
+
+    // Language Translation System
+    let currentLang = localStorage.getItem('language') || 'en';
+
+    const translations = {
+      ko: {
+        // Header
+        'Deep Learning & Computer Vision Engineer': '딥러닝 및 컴퓨터 비전 엔지니어',
+        'Experience': '경력',
+        'Industrial Projects': '산업 프로젝트',
+        'Skills': '기술',
+        'Publications': '논문',
+        'Recognition': '수상 및 활동',
+        'Contact': '연락처',
+        
+        // Hero Section
+        'AI Vision Engineer · Project Lead - Industrial AOI': '비전 AI 엔지니어 · 산업용 AOI 프로젝트 PL',
+        'AI Vision Engineer · Ph.D.': '비전 AI 엔지니어 · 공학박사',
+        'R&D Software Department, Hyvision Systems · South Korea': '하이비젼시스템 R&D 소프트웨어 부서 · 대한민국',
+        '🤖 Deep Learning': '🤖 딥러닝',
+        '👁️ Computer Vision': '👁️ 컴퓨터 비전',
+        '🔍 Machine Learning': '🔍 머신러닝',
+        '🧠 Segmentation': '🧠 세그멘테이션',
+        '🎯 Object Detection': '🎯 객체 검출',
+        '🏭 Industrial AI / AOI': '🏭 산업용 AI / AOI',
+        '🚀 TensorRT Optimization': '🚀 TensorRT 최적화',
+        'AI Vision Engineer · Project Lead - Industrial AOI | 16+ Years Experience': '비전 AI 엔지니어 · 산업용 AOI 프로젝트 PL | 16년 이상 경력',
+        'Deep Learning Engineer (Computer Vision)': '딥러닝 엔지니어 (컴퓨터 비전)',
+        'Deep Learning Engineer | Computer Vision | 16+ Years Experience': '딥러닝 엔지니어 | 컴퓨터 비전 | 16년 이상 경력',
+        'hero-description': 'AOI(자동 광학 검사), 결함 감지, 산업 AI 및 인프라 모니터링 시스템을 전문으로 하는 16년 이상의 경력을 가진 딥러닝 및 컴퓨터 비전 전문가- 맞춤형 객체 감지, 세그멘테이션, 분류, 이상 탐지 및 포즈 추정을 사용한 실시간 고정밀 모델에 중점',
+        'Industrial Projects': '산업 프로젝트',
+        'Download Resume': '이력서 다운로드',
+        'Core Expertise': '핵심 전문 분야',
+        'Current': '현재',
+        'Computer Vision Engineer (Deep Learning)': '컴퓨터 비전 엔지니어 (딥러닝)',
+        'Hyvision Systems · South Korea': 'Hyvision Systems · 대한민국',
+        'Education': '학력',
+        'MS–PhD, Hanyang University': '석박사통합, 한양대학교',
+        'Seoul, South Korea (2012–2017)': '서울, 대한민국 (2012–2017)',
+        'Focus': '중점 분야',
+        'AOI + Real-time Inspection': 'AOI + 실시간 검사',
+        'Defects, anomaly detection, monitoring': '결함, 이상 탐지, 모니터링',
+        
+        // Experience Section
+        'exp-description': '컴퓨터 비전, 산업 AI 및 검사 시스템 분야의 산업 + 연구 역할',
+        'Computer Vision Engineer': '컴퓨터 비전 엔지니어',
+        '(Deep Learning) Hyvision Systems': '(딥러닝) Hyvision Systems',
+        'Industrial AOI and defect detection pipelines for production.': '생산용 산업 AOI 및 결함 감지 파이프라인',
+        'Real-time optimization and deployment-ready model engineering.': '실시간 최적화 및 배포 준비 모델 엔지니어링',
+        'Computer Vision & AI Researcher': '컴퓨터 비전 및 AI 연구원',
+        'Soongsil University, Seoul, South Korea': '숭실대학교, 서울, 대한민국',
+        'Computer vision and AI research.': '컴퓨터 비전 및 AI 연구',
+        'Hanyang University, South Korea': '한양대학교, 대한민국',
+        'Research and development in AI/vision systems.': 'AI/비전 시스템 연구 개발',
+        'Head of Department': '학과장',
+        'Dawood University of Engineering & Technology, Pakistan': 'Dawood University of Engineering & Technology, 파키스탄',
+        'Academic leadership and departmental management.': '학과 리더십 및 부서 관리',
+        'Assistant Professor': '조교수',
+        'Teaching, supervision, and research.': '교육, 지도 및 연구',
+        'Research Assistant PhD': '박사과정 연구조교',
+        'MS–PhD track, research and publications.': '석박사 과정, 연구 및 논문',
+        'BSS Engineer': 'BSS 엔지니어',
+        'Huawei Technologies, Pakistan': 'Huawei Technologies, 파키스탄',
+        'BSS engineering experience.': 'BSS 엔지니어링 경험',
+        'Academic Qualifications:': '학력:',
+        'MS–PhD (South Korea): Hanyang University, Seoul (Sep 2012 – Feb 2017)': '석박사통합 (대한민국): 한양대학교, 서울 (2012년 9월 – 2017년 2월)',
+        'BE (Pakistan): Mehran University of Engineering & Technology (Jan 2007 – Dec 2010)': '학사 (파키스탄): Mehran University of Engineering & Technology (2007년 1월 – 2010년 12월)',
+        
+        // Skills Section
+        'skills-description': '산업용 CV 및 딥러닝 시스템에서 사용되는 도구 및 프레임워크',
+        'Programming': '프로그래밍',
+        'Languages:': '언어:',
+        'Libraries': '라이브러리',
+        'Frameworks / Models': '프레임워크 / 모델',
+        'Hardware': '하드웨어',
+        'Software': '소프트웨어',
+        'Specialties': '전문 분야',
+        
+        // Publications Section
+        'pub-description': '동료 심사 저널, 컨퍼런스 및 책 챕터 (그룹별)',
+        'Recent Journal Highlights': '최근 주요 저널',
+        'Full lists below.': '전체 목록은 아래 참조',
+        'Conference & Book': '컨퍼런스 및 도서',
+        'Journal Publications': '저널 논문',
+        'View Full List': '전체 목록 보기',
+        'Conference Proceedings': '컨퍼런스 논문',
+        'Book Chapter': '도서 챕터',
+        
+        // Recognition Section
+        'recognition-description': '전문 회원, 심사 활동, 연구 프로젝트 및 수상',
+        'Professional Memberships': '전문 회원',
+        'Senior Member- IEEE': 'Senior Member- IEEE',
+        'Professional Engineer- Pakistan Engineering Council (PEC)': 'Professional Engineer- Pakistan Engineering Council (PEC)',
+        'Global Member- KICS (Korean Institute of Communications and Information Sciences)': 'Global Member- KICS (한국통신학회)',
+        'Awards & Honors': '수상 및 영예',
+        'Award for organizing MTSET-2017 (Pakistan).': 'MTSET-2017 조직 공로상 (파키스탄)',
+        'HEC (GoP) Scholarship for MS–PhD study in South Korea.': 'HEC (GoP) 대한민국 석박사 장학금',
+        'Reviewer of Journals': '저널 심사위원',
+        'View Full list': '전체 목록 보기',
+        'Academic Projects': '학술 프로젝트',
+        
+        // Contact Section
+        "Let's connect.": '연락주세요',
+        'Email': '이메일',
+        'More contact': '추가 연락처'
+      }
+    };
+
+    function toggleLanguage() {
+      currentLang = currentLang === 'en' ? 'ko' : 'en';
+      localStorage.setItem('language', currentLang);
+      updateLanguage();
+      updateLangButton();
+    }
+
+    function updateLanguage() {
+      const elements = document.querySelectorAll('[data-i18n]');
+      elements.forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        const originalText = el.getAttribute('data-original') || el.textContent.trim();
+        
+        if (!el.hasAttribute('data-original')) {
+          el.setAttribute('data-original', originalText);
+        }
+        
+        if (currentLang === 'ko' && translations.ko[key]) {
+          el.textContent = translations.ko[key];
+        } else {
+          el.textContent = originalText;
+        }
+      });
+
+      // Browser tab title
+      if (!document.documentElement.hasAttribute('data-title-en')) {
+        document.documentElement.setAttribute('data-title-en', document.title);
+      }
+      document.title = currentLang === 'ko'
+        ? 'Dr. DM Saqib Bhatti - 비전 AI 엔지니어 · 산업용 AOI 프로젝트 PL'
+        : document.documentElement.getAttribute('data-title-en');
+      document.documentElement.lang = currentLang;
+    }
+
+    function updateLangButton() {
+      const btn = document.getElementById('langBtn');
+      if (currentLang === 'ko') {
+        btn.textContent = '🇺🇸 English';
+      } else {
+        btn.textContent = '🇰🇷 한국어';
+      }
+    }
+
+    // Initialize on page load
+    window.addEventListener('DOMContentLoaded', function() {
+      updateLangButton();
+      if (currentLang === 'ko') {
+        updateLanguage();
+      }
+    });
+  </script>
+
+  <script>
+    document.getElementById('cv-btn')?.addEventListener('click', function () {
+      gtag('event', 'cv_download', {
+        file_name: 'resume.pdf',
+        page_location: window.location.href
+      });
+    });
+
+    document.getElementById('contact-btn')?.addEventListener('click', function () {
+      gtag('event', 'contact_click', {
+        page_location: window.location.href
+      });
+    });
+
+    document.getElementById('projects-btn')?.addEventListener('click', function () {
+      gtag('event', 'projects_click', {
+        page_location: window.location.href
+      });
+    });
+    document.getElementById('experience-btn')?.addEventListener('click', function () {
+      gtag('event', 'experience_click', {
+        page_location: window.location.href
+      });
+    });
+    document.getElementById('publications-btn')?.addEventListener('click', function () {
+      gtag('event', 'publications_click', {
+        page_location: window.location.href
+      });
+    });
+    document.getElementById('github-btn')?.addEventListener('click', function () {
+      gtag('event', 'github_click', {
+        page_location: window.location.href
+      });
+    });
+    document.getElementById('linkedin-btn')?.addEventListener('click', function () {
+      gtag('event', 'linkedin_click', {
+        page_location: window.location.href
+      });
+    });
+  </script>
+</body>
+</html>

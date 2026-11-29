@@ -377,7 +377,9 @@
           <a class="ghost" href="https://github.com/drsaqibbhatti?tab=repositories" target="_blank" rel="noreferrer" id="github-btn">GitHub</a>
           <a class="ghost" href="https://www.linkedin.com/in/dr-saqib-bhatti-21433b18/" target="_blank" rel="noreferrer" id="linkedin-btn">LinkedIn</a>
 
-          <a class="ghost" href="resume.pdf" target="_blank" id="cv-btn" data-i18n="Download Resume">Download Resume</a>
+          <a class="ghost" href="portfolio_offline.html" download="Dr_Saqib_Bhatti_Portfolio.html" id="portfolio-btn" data-i18n="Download Portfolio">Download Portfolio</a>
+          <a class="ghost" href="resume_ENG.pdf" target="_blank" id="cv-btn" data-i18n="Resume (English)">Resume (English)</a>
+          <a class="ghost" href="resume_KR.pdf" target="_blank" id="cv-kr-btn" data-i18n="Resume (Korean)">Resume (Korean)</a>
         </div>
 
         <div class="card" style="padding:18px;margin-top:20px;">
@@ -1859,6 +1861,9 @@
         // Hero Section
         'AI Vision Engineer · Project Lead - Industrial AOI': '비전 AI 엔지니어 · 산업용 AOI 프로젝트 PL',
         'AI Vision Engineer · Ph.D.': '비전 AI 엔지니어 · 공학박사',
+        'Download Portfolio': '포트폴리오 다운로드',
+        'Resume (English)': '영문 이력서',
+        'Resume (Korean)': '국문 이력서',
         'R&D Software Department, Hyvision Systems · South Korea': '하이비젼시스템 R&D 소프트웨어 부서 · 대한민국',
         '🤖 Deep Learning': '🤖 딥러닝',
         '👁️ Computer Vision': '👁️ 컴퓨터 비전',
@@ -2002,12 +2007,15 @@
   </script>
 
   <script>
-    document.getElementById('cv-btn')?.addEventListener('click', function () {
-      gtag('event', 'cv_download', {
-        file_name: 'resume.pdf',
-        page_location: window.location.href
+    [['portfolio-btn', 'portfolio_offline.html'], ['cv-btn', 'resume_ENG.pdf'], ['cv-kr-btn', 'resume_KR.pdf']]
+      .forEach(function (pair) {
+        document.getElementById(pair[0])?.addEventListener('click', function () {
+          gtag('event', 'cv_download', {
+            file_name: pair[1],
+            page_location: window.location.href
+          });
+        });
       });
-    });
 
     document.getElementById('contact-btn')?.addEventListener('click', function () {
       gtag('event', 'contact_click', {
