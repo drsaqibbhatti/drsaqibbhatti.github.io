@@ -580,6 +580,45 @@
 
         <details class="acc card">
           <summary>
+            <span class="acc-title">Denoising EUV Semiconductor Wafer Images at 15 nm
+              <br/><small style="font-size:12px;color:var(--muted);font-weight:400;">Deep Learning · EUV Lithography · SEM Metrology · Defect-Preserving Denoising</small>
+            </span>
+            <span class="acc-tag">View</span>
+          </summary>
+          <p class="muted">Deep learning denoiser for low-dose SEM images of 15 nm EUV patterns that removes electron shot noise from a single frame while keeping stochastic defects (micro-bridges, line breaks, missing contact holes) and without shifting the edges that CD and LER are measured from.</p>
+          <div class="acc-grid">
+            <div>
+              <h4>Role / Tasks</h4>
+              <ul class="clean-list">
+                <li>Design the denoising method around two requirements: keep every defect and do not move pattern edges.</li>
+                <li>Build a generator for 15 nm line/space and contact-hole patterns with edge roughness, stochastic defects, and electron shot noise.</li>
+                <li>Implement a residual U-Net with noise-level input, a defect-aware loss, and a training-free residual guard in PyTorch.</li>
+                <li>Benchmark a hybrid BM3D-pilot variant and drop it after the network alone scored higher and ran about twenty times faster.</li>
+                <li>Evaluate against Gaussian blur, NLM, and BM3D using PSNR, SSIM, defect contrast, detection AUROC, CD bias, LER, and hole diameter.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Development</h4>
+              <p class="muted"><strong>Language:</strong> Python</p>
+              <p class="muted"><strong>Libraries / Methods:</strong> PyTorch, OpenCV, NumPy, Residual U-Net, Defect-Aware Loss, BM3D / NLM Benchmarking, CD / LER Metrology</p>
+              <h4>Engineering Outcomes</h4>
+              <ul class="clean-list">
+                <li>41.2 dB PSNR on the test set versus 34.9 dB for BM3D, at about 51 ms per tile on one CPU core (BM3D: 961 ms).</li>
+                <li>Defects keep 0.99 of their contrast; defect detection AUROC rises from 0.798 (noisy) to 0.944.</li>
+                <li>No metrology bias: CD bias 0.02 nm and LER preserved, while blur filters shift line width by 0.20–0.27 nm.</li>
+                <li>One denoised frame matches the quality of averaging about 82 raw frames.</li>
+              </ul>
+              <p class="muted" style="font-size:12px;">Results are from synthetic SEM-style images; performance on a real EUV tool is not claimed.</p>
+            </div>
+          </div>
+          <div class="acc-actions">
+            <a class="btn-sm" href="https://github.com/drsaqibbhatti/Denoising-EUV-Semiconductor-Wafer-at-15-nm" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;background:#2E2D2D;"><i class="devicon-github-original" style="font-size:16px;"></i> View GitHub Code</a>
+            <a class="btn-sm" href="projects/denoising-euv-15nm.html" style="background:#3E5C3E;">View Project Details</a>
+          </div>
+        </details>
+
+        <details class="acc card">
+          <summary>
             <span class="acc-title">AOI System for iPhone Side-Edge Inspection- Apple
               <br/><small style="font-size:12px;color:var(--muted);font-weight:400;">Fine Scratches · Edge Anomalies · Low-Contrast Defects · Defect-Preserving Denoising</small>
             </span>

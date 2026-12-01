@@ -51,7 +51,13 @@ HEADINGS_KO = {
     "Result": "결과",
     "Output": "출력",
     "Defect-Preserving Denoising": "결함 보존형 노이즈 제거",
+    "Before and After": "처리 전후 비교",
+    "Proposed Method and Architecture": "제안 방법 및 아키텍처",
+    "Measured Results": "측정 결과",
 }
+
+# popup sections that span both columns
+FULL_WIDTH = {"Before and After", "Proposed Method and Architecture", "Measured Results"}
 
 MEDIA_SECTION = re.compile(r"gallery|video|demo", re.I)
 SKIP_SECTION = re.compile(r"add next", re.I)
@@ -158,8 +164,29 @@ def render(n: Node | str) -> str:
         return ""
     if "hidden" in n.attrs:
         return ""
+    if tag == "div" and any("compare" in c for c in n.classes):
+        return ""  # interactive before/after slider; its images go to the gallery
+    if tag == "table":
+        rows = [r for r in n.iter() if r.tag == "tr"]
+        out = []
+        for r in rows:
+            cells = "".join(f'<{c.tag}>{esc(clean_text(c.text()))}</{c.tag}>'
+                            for c in r.elements() if c.tag in ("th", "td"))
+            cls = ' class="pd-best"' if any("best" in c for c in r.classes) else ""
+            out.append(f"<tr{cls}>{cells}</tr>")
+        return '<div class="pd-table-wrap"><table class="pd-table">' + "".join(out) + "</table></div>"
+    if tag == "pre":
+        return f'<pre class="pd-code">{esc(n.text().strip())}</pre>'
+    if tag == "div" and [e.tag for e in n.elements()] == ["strong", "span"] \
+            and not any(isinstance(c, str) and c.strip() for c in n.children):
+        a, b = n.elements()
+        return f"<p><strong>{esc(clean_text(a.text()))}</strong> &mdash; {esc(clean_text(b.text()))}</p>"
     if tag == "p":
         body = inner().strip()
+        # the before/after slider is not in the popup; its two images are in the gallery
+        body = re.sub(r"^Drag across the image to compare\.\s*", "", body)
+        body = body.replace("Left of the handle is the noisy frame, right is the network output.",
+                            "The noisy frame and the network output are shown in the gallery below.")
         return f"<p>{body}</p>" if clean_text(re.sub("<[^>]+>", "", body)) else ""
     if tag in {"ul", "ol"}:
         items = "".join(render(c) for c in n.elements() if c.tag == "li")
@@ -308,9 +335,11 @@ def dialog_html(p: dict, warnings: list[str]) -> str:
     bottom = [s for s in full if s[0] != "Overview"]
 
     sec = lambda s, cls="": f'<section class="pd-sec{cls}">{heading(s[0])}{s[1]}</section>'
+    # tables, code and long result sections need the full width of the popup
+    wide = lambda s: " pd-span" if (s[0] in FULL_WIDTH or "<table" in s[1] or "<pre" in s[1]) else ""
     body = "".join(sec(s) for s in top)
     if rest:
-        body += '<div class="pd-grid">' + "".join(sec(s) for s in rest) + "</div>"
+        body += '<div class="pd-grid">' + "".join(sec(s, wide(s)) for s in rest) + "</div>"
     body += "".join(sec(s) for s in bottom)
 
     figs = []
@@ -390,6 +419,14 @@ dialog.pd::backdrop{background:rgba(8,14,22,.62)}
 .pd-sec .chips{margin-top:12px}
 .pd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:16px}
 .pd-grid .pd-sec{margin:0;background:var(--paper-2);border:1px solid var(--line);border-radius:14px;padding:16px}
+.pd-grid .pd-span{grid-column:1/-1}
+.pd-table-wrap{overflow-x:auto;margin-top:10px}
+.pd-table{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.pd-table th,.pd-table td{padding:6px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+.pd-table th:first-child,.pd-table td:first-child{text-align:left}
+.pd-table tr:first-child th{font-size:11.5px;color:var(--muted);white-space:normal;vertical-align:bottom}
+.pd-table .pd-best{background:var(--accent-bg);font-weight:700}
+.pd-code{margin:10px 0 0;padding:10px 12px;overflow-x:auto;font-size:12px;line-height:1.5;background:var(--paper);border:1px solid var(--line);border-radius:8px}
 .pd-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:12px}
 .pd-fig{margin:0;min-width:0}.pd-wide{grid-column:1/-1}
 .pd-fig img{display:block;width:100%;height:auto;border-radius:10px;border:1px solid var(--line);background:var(--paper-2);cursor:zoom-in}
@@ -421,6 +458,8 @@ dialog.pd-zoom img{display:block;max-width:96vw;max-height:96dvh;object-fit:cont
  .pd-sec p,.pd-sec li{font-size:9.5pt;line-height:1.5}
  .pd-grid{grid-template-columns:1fr 1fr;gap:3mm;margin-top:4mm}
  .pd-grid .pd-sec{padding:3mm 4mm;background:#fff;break-inside:avoid}
+ .pd-table{font-size:8.5pt}.pd-table th,.pd-table td{padding:1.2mm 1.6mm}
+ .pd-code{font-size:7.5pt;white-space:pre-wrap;background:#fff}
  .pd-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:3mm}
  .pd-fig{break-inside:avoid}
  .pd-fig img{width:100%;max-height:95mm;object-fit:contain;cursor:default}
